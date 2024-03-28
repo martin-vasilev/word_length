@@ -49,6 +49,20 @@ for(i in 1:length(files)){ # for each participant file..
 }
 
 
+# ### DEMOGRAPHIC DATA:
+d<- subset(dat, sender== "Demographics") # extract demographic data
+# honesty<- subset(dat, sender== "wore_headphones")
+dem<- data.frame("subject" = d$subject, "gender"= d$gender, "age"= d$age, 
+                 "education"= d$education
+)
+p<- subset(dat, sender== "Prolific")
+dem$Prolific_ID= p$Prolific_ID
+
+
+
+write.csv(dem, 'demographic_data.csv') 
+
+
 dat<- subset(dat, !is.na(id) & !sender== "Sequence")
 
 dat2<- dat[, c("subject", "id", "sender", "cond", "trial_id",
@@ -115,20 +129,19 @@ for(i in 1:nrow(corpus)){
 write.csv(corpus, 'corpus_with_norms.csv')
 
 
+library(tidyverse)
+corpus%>% group_by(word1) %>% summarise(M= mean(w1_predictability), 
+                                        sd= sd(w1_predictability))
 
+corpus%>% group_by(word2) %>% summarise(M= mean(w2_predictability), 
+                                        sd= sd(w2_predictability))
 
 
 table(dat2$id, dat$cond)
 
 write.csv(dat2, 'result.csv')
 
-# ### DEMOGRAPHIC DATA:
- d<- subset(dat, sender== "Demographics") # extract demographic data
-# honesty<- subset(dat, sender== "wore_headphones")
- dem<- data.frame("subject" = d$subject, "gender"= d$gender, "age"= d$age, 
-                  "education"= d$education)
- 
-write.csv(dem, 'demographic_data.csv') 
+
  
 #                  "trap_accuracy"= d$trap_accuracy,
 #                  "honesty"= honesty$response,
