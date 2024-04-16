@@ -19,8 +19,8 @@ get_time<- function(string){
 
 library(readr)
 
-files<- list.files("data") # get all available files in directory
-files<-paste("data/", files, sep= '') # paste full root link
+files<- list.files("corpus/norming/data") # get all available files in directory
+files<-paste("corpus/norming/data/", files, sep= '') # paste full root link
 
 dat<- NULL
 
@@ -51,18 +51,16 @@ for(i in 1:length(files)){ # for each participant file..
 
 # ### DEMOGRAPHIC DATA:
 d<- subset(dat, sender== "Demographics") # extract demographic data
-# honesty<- subset(dat, sender== "wore_headphones")
+
 dem<- data.frame("subject" = d$subject, "gender"= d$gender, "age"= d$age, 
                  "education"= d$education
 )
-p<- subset(dat, sender== "Prolific")
-dem$Prolific_ID= p$Prolific_ID
+#p<- subset(dat, sender== "Prolific")
+#dem$Prolific_ID= p$Prolific_ID
+write.csv(dem, 'corpus/norming/demographic_data.csv', row.names = F) 
 
 
-
-write.csv(dem, 'demographic_data.csv') 
-
-
+# subset trial data:
 dat<- subset(dat, !is.na(id) & !sender== "Sequence")
 
 dat2<- dat[, c("subject", "id", "sender", "cond", "trial_id",
@@ -70,8 +68,34 @@ dat2<- dat[, c("subject", "id", "sender", "cond", "trial_id",
 
 
 # load corpus and add correct answers:
-corpus <- read_delim("corpus.csv", delim = ";", 
+corpus <- read_delim("corpus/norming/corpus.csv", delim = ";", 
                     escape_double = FALSE, trim_ws = TRUE)
+
+dat2$word1_short<- NA
+dat2$word2_short<- NA
+dat2$word1_long<- NA
+dat2$word2_long<- NA
+dat2<- dat2[,c(1,2,5,3,4,6,8,7,9)]
+
+for(i in 1:nrow(dat2)){
+  if(dat2$sender[i]== "Word1"){
+    a<- which(corpus$item== dat2$id[i] & corpus$word1== dat2$cond[i])
+    dat2$word1_ans[i]<- corpus$`1WRD`[a[1]]
+  }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
 library(stringr)
 GPTw1<- read_csv("predictions.csv")
 GPTw1$predicted_words<- str_replace_all(GPTw1$predicted_words, "[[:punct:]]", "")
