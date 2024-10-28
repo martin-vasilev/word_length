@@ -44,12 +44,17 @@ contrasts(RS$W2)
 summary(m1<- lmer(LandStartLet~ W1*W2 + (W1|sub) + (1|item),
                     data = RS))
 
+library(ggeffects)
+
+plot(ggeffect(m1, terms = c('W1', 'W2')))
 
 ##simulations:
 
 # parameters:
 b <- coef(summary(m1))[,1] # fixed intercept and slopes
 b[2]<- 0.5 # half letter
+b[3]<- 0.5 # half letter
+b[4]<- 0.5 # half letter
 
 RE <- VarCorr(m1) # random effects
 s <- 3.5820 # residual sd
@@ -66,13 +71,19 @@ df= df[-sample(nrow(df), round(data_loss*nrow(df))), ]
 
 # set up contrast coding:
 
-df$font_size<- as.factor(df$font_size)
-levels(df$font_size)
-contrasts(df$font_size)
+df$W1<- as.factor(df$W1)
+levels(df$W1)
+contrasts(df$W1)
+
+
+df$W2<- as.factor(df$W2)
+levels(df$W2)
+contrasts(df$W2)
+
 
 
 # make fake data:
-model1 <- makeLmer(LandStartLet~ font_size + (font_size|sub) + (1|item),
+model1 <- makeLmer(LandStartLet~ W1*W2 + (W1|sub) + (1|item),
                    fixef=b, VarCorr= RE, sigma=s, data=df)
 summary(model1)
 
