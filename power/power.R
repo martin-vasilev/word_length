@@ -26,15 +26,22 @@ ES_reduction<- 0.5 # simulate 60% of observed effect size
 # the present study. If distraction is a function of the words present in the lyrics
 # we may expect half of the effect size
 
-NSim= 10 # number of simulations
+NSim= 20 # number of simulations
 nsub= 100  # number of subjects (multiple of 10)
 
 
-RS$font_size<- ifelse(is.element(RS$cond, c(1,3)), "small", "large")
-RS$font_size<- as.factor(RS$font_size)
+RS$W1<- ifelse(is.element(RS$cond, c(1,3)), "short", "long")
+RS$W1<- as.factor(RS$W1)
+
+RS$W2<- ifelse(is.element(RS$cond, c(1,2)), "short", "long")
+RS$W2<- as.factor(RS$W2)
+
+contrasts(RS$W1)
+contrasts(RS$W2)
+
 
 # Total viewing time:
-summary(m1<- lmer(LandStartLet~ font_size + (font_size|sub) + (1|item),
+summary(m1<- lmer(LandStartLet~ W1*W2 + (W1|sub) + (1|item),
                     data = RS))
 
 
@@ -79,5 +86,15 @@ pc1<- powerCurve(model1, nsim=NSim, test = fixed(xname = 'font_sizesmall',
 save(pc1, file= 'power/PC_TVT.Rda')
 
 plot(pc1)
+
+
+df<- data.frame('1st'= c('short', 'short', 'long', 'long'),
+                '2nd'= c('short', 'long', 'short', 'long'),
+                mean= c(5, 10, 7, 8))
+
+library(tidyverse)
+df %>% ggplot(aes(x= X2nd, y= mean, color= X1st, group= X1st))+
+  geom_point()+
+  geom_line()
 
 
