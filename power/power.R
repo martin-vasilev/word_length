@@ -17,6 +17,20 @@ for(i in 1:length(packages)){
   }
 }
 
+factor <- rep(c("short", "long"), 1)
+items <- 1:92
+subjects<- 1:40
+b= c(5.4653336, 0.7499568)# intercept, slope
+VarCorr= as.matrix(VarCorr(m1))
+s= 3.5820
+
+X <- expand.grid(factor=factor, item=items, sub= subjects)
+
+model1 <- makeLmer(y ~ factor + (factor|sub)+ (1|item), 
+                   fixef=b, VarCorr=V1, sigma=s, data=X)
+print(model1)
+
+
 
 options(scipen = 999)
 
@@ -32,21 +46,20 @@ nsub= 100  # number of subjects (multiple of 10)
 
 RS$W1<- ifelse(is.element(RS$cond, c(1,3)), "short", "long")
 RS$W1<- as.factor(RS$W1)
+RS$W2<- RS$W1
 
-RS$W2<- ifelse(is.element(RS$cond, c(1,2)), "short", "long")
-RS$W2<- as.factor(RS$W2)
 
 contrasts(RS$W1)
 contrasts(RS$W2)
 
 
-# Total viewing time:
-summary(m1<- lmer(LandStartLet~ W1*W2 + (W1|sub) + (1|item),
+# Landing position:
+summary(m1<- lmer(LandStartLet~ W1 + (W1|sub) + (1|item),
                     data = RS))
 
 library(ggeffects)
 
-plot(ggeffect(m1, terms = c('W1', 'W2')))
+plot(ggeffect(m1, terms = c('W1')))
 
 ##simulations:
 
@@ -64,7 +77,7 @@ s <- 3.5820 # residual sd
 df= extend(m1, along ="sub", n = nsub) # extend current to n subjects
 df= getData(df) # get dataset from model
 
-df<- subset(df, item<96)
+df<- subset(df, item<92)
 
 # simulate data loss:
 df= df[-sample(nrow(df), round(data_loss*nrow(df))), ]

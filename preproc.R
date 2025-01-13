@@ -5,25 +5,25 @@ library(EMreading)
 
 q<- Question(data_list = 'C:/Data/word_length', maxtrial= 92)
 
-t<- trialTime(data_list = 'C:/Data/word_length', maxtrial= 92)
+#t<- trialTime(data_list = 'C:/Data/word_length', maxtrial= 92)
 
 table(t$sub)
 
-dat <- read.csv("WDLEN_comb_fixations.csv")
+dat <- read.csv("WDLEN1-21_comb_fixations.csv")
 
 dat2<- data.frame("sub"= dat$subject, "item"= dat$item,
                   "cond"= dat$condition, 
                   "fix_num"= dat$fixation_number+1,
                   "fix_dur"= dat$duration,
-                  "xPos"= dat$x, "yPos"= dat$y, "yPos_corr"= dat$y_DIST, 
+                  "xPos"= dat$x, "yPos"= dat$y, "yPos_corr"= dat$y_DIST.Ensemble, 
                   "blink_before"= dat$blink_before, 
                   "blink_after"= dat$blink_after, "blink"= dat$blink,
-                  "line"= dat$line_num_DIST+1,
-                  "word"= dat$line_word_DIST+1,
-                  "char_trial"= dat$letternum_DIST+1,
-                  "char_line"= dat$line_let_DIST+1,
-                  "wordID"= dat$on_word_DIST,
-                  "sent"= dat$on_sentence_num_DIST+1,
+                  "line"= dat$line_num_DIST.Ensemble+1,
+                  "word"= dat$line_word_DIST.Ensemble+1,
+                  "char_trial"= dat$letternum_DIST.Ensemble+1,
+                  "char_line"= dat$line_let_DIST.Ensemble+1,
+                  "wordID"= dat$on_word_DIST.Ensemble,
+                  "sent"= dat$on_sentence_num_DIST.Ensemble+1,
                   "max_words"= dat$num_words_in_sentence
                   )
 
