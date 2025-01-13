@@ -10,6 +10,34 @@ remove_items= c(43, 50)
 
 corpus<- corpus[-which(is.element(corpus$item, remove_items)), ]
 
+
+library(readxl)
+final_corpus <- read_excel("C:/Users/Martin/OneDrive - University College London/Research/UCL/word_length/final_corpus.xlsx")
+
+
+final_corpus$w1_predictability<- NA
+final_corpus$w2_predictability<- NA
+
+
+for(i in 1:nrow(final_corpus)){
+  coln<- which(corpus$`1WRD`== final_corpus$`1WRD`[i] & corpus$`2WRD`== final_corpus$`2WRD`[i])
+ 
+  if(length(coln)==1){
+    final_corpus$w1_predictability[i]<- corpus$w1_predictability[coln]
+    final_corpus$w2_predictability[i]<- corpus$w2_predictability[coln]
+  }
+   
+}
+
+corpus= final_corpus
+rm(final_corpus)
+
+
+corpus$w1_predictability[93]<- 0
+corpus$w2_predictability[93]<- 0
+corpus$w1_predictability[95]<- 0
+corpus$w2_predictability[95]<- 0
+
 ###### FREQUENCY:
 
 freq1<- corpus[,c('item', 'word1', '1WRD', 'w1_freq')]
@@ -29,6 +57,8 @@ freq_data<- freq %>% group_by(length)%>% count(word)
 
 
 freq = freq[!duplicated(freq$word),]
+
+freq$freq<- as.numeric(freq$freq)
 
 freq%>% group_by(target_word, length) %>% 
   summarise(mean= mean(freq), sd= sd(freq),
@@ -89,3 +119,27 @@ freq%>% group_by(target_word, length) %>%
             min= min(word_length), max= max(word_length))
 
 
+
+### sort items:
+
+corpus$hasQuest<- ifelse(!is.na(corpus$Question), 1, 0)
+
+with_quest<- subset(corpus, hasQuest==1)
+without_quest<- subset(corpus, hasQuest==0)
+
+corpus<- rbind(with_quest, without_quest)
+corpus$item<- rep(1:92, each= 4)
+
+corpus$...21<- NULL
+corpus$...22<- NULL
+corpus$...23<- NULL
+corpus$...24<- NULL
+corpus$...25<- NULL
+corpus$...26<- NULL
+corpus$...27<- NULL
+corpus$...28<- NULL
+corpus$Comments<- NULL
+corpus$`e 3`<-NULL
+corpus$freq_diff<- NULL
+
+write_excel_csv(corpus, "corpus/final_corpus_used_in_study.csv")
