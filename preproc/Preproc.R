@@ -105,8 +105,10 @@ raw_fix$nextX<- NA
 raw_fix$prevY<- NA
 raw_fix$prev_max_char_line<- NA
 
-for(i in 1:5){
-  n<- subset(raw_fix, sub==i)
+nsubs<- unique(raw_fix$sub)
+
+for(i in 1:length(nsubs)){
+  n<- subset(raw_fix, sub==nsubs[i])
   nitems<- unique(n$item)
   cat(i); cat(" ")
   
@@ -127,6 +129,11 @@ for(i in 1:5){
         m$nextX[k]<- m$xPos[k+1]
         
       }else{
+        
+        if(is.na(m$SFIX[k])){
+          next
+        }
+        
         if(m$Rtn_sweep[k]==1){
           m$prev_RS[k-1]<- 1
           
@@ -183,14 +190,14 @@ rm(raw_fix_new)
 
 
 
-nAllTrials<- 64*100
+nAllTrials<- length(nsubs)*92
 
 ########################################
 # check number of trials per subject
 nTrials<- NULL
 
-for(i in 1:64){
-  n<- subset(raw_fix, sub==i)
+for(i in 1:length(nsubs)){
+  n<- subset(raw_fix, sub== nsubs[i])
   nTrials[i]<- length(unique(n$item))
 }
 nTrials
@@ -205,12 +212,12 @@ nDiscardedTrials<- nAllTrials- sum(nTrials)
 
 noRS_sub<- NULL # no return sweeps this trial
 noRS_item<- NULL # no return sweeps this trial
-for(i in 1:64){
-  n<- subset(raw_fix, sub==i)
+for(i in 1:length(nsubs)){
+  n<- subset(raw_fix, sub==nsubs[i])
   nitems<- unique(n$item)
   
   for(j in 1:length(nitems)){
-    m<- subset(n, item== nitems[j])
+    m<- subset(n, item== nitems[j] & !is.na(SFIX))
     
     if(sum(m$Rtn_sweep)>1){ # >1 RS detected..
       cat(sprintf("Subject %g, item %g, %g return sweeps\n", i, nitems[j], sum(m$Rtn_sweep)))
@@ -237,7 +244,7 @@ nNoRS<- length(noRS_sub)
 # let's merge fixations smaller than 80 ms
 
 raw_fix_new<- cleanData(raw_fix, removeOutsideText = F, removeBlinks = F, combineNearbySmallFix = T, 
-                        combineMethod = "pix", combineDist = 14, removeSmallFix = F, 
+                        combineMethod = "char", combineDist = 1, removeSmallFix = F, 
                         removeOutliers = F, keepRS = T)
 raw_fix<- raw_fix_new
 rm(raw_fix_new)
@@ -262,7 +269,7 @@ for(i in 1:length(nsubs)){ # for each subject..
   for(j in 1:length(nitems)){ # for each item..
     m<- subset(n, item== nitems[j])
     
-    if(sum(m$Rtn_sweep)>0){
+    if(sum(m$Rtn_sweep[which(!is.na(m$SFIX))])>0){
       new<- rbind(new, m)
     }else{
       line= 1
@@ -312,12 +319,12 @@ raw_fix<- new; rm(new)
 ### double-check to make sure there are no trials with 0 RS..
 noRS_sub<- NULL # no return sweeps this trial
 noRS_item<- NULL # no return sweeps this trial
-for(i in 1:64){
-  n<- subset(raw_fix, sub==i)
+for(i in 1:length(nsubs)){
+  n<- subset(raw_fix, sub==nsubs[i])
   nitems<- unique(n$item)
   
   for(j in 1:length(nitems)){
-    m<- subset(n, item== nitems[j])
+    m<- subset(n, item== nitems[j]& !is.na(SFIX))
     
     if(sum(m$Rtn_sweep)>1){ # >1 RS detected..
       cat(sprintf("Subject %g, item %g, %g return sweeps\n", i, nitems[j], sum(m$Rtn_sweep)))
@@ -332,19 +339,19 @@ for(i in 1:64){
   }
 }
 
-# one more trial is removed as there are no more fixations on the second line
-for(i in 1:length(noRS_sub)){
-  out<- which(raw_fix$sub== noRS_sub[i]& raw_fix$item== noRS_item[i])
-  raw_fix<- raw_fix[-out,]
-  
-}
-nNoRS<- nNoRS+ length(noRS_item)
+# # one more trial is removed as there are no more fixations on the second line
+# for(i in 1:length(noRS_sub)){
+#   out<- which(raw_fix$sub== noRS_sub[i]& raw_fix$item== noRS_item[i])
+#   raw_fix<- raw_fix[-out,]
+#   
+# }
+# nNoRS<- nNoRS+ length(noRS_item)
 
 
 ##########################
 # check for blinks occuring on return sweep saccade/fixation:
 RS_blinks<- raw_fix[which(raw_fix$Rtn_sweep==1), ]
-RS_blinks<- subset(RS_blinks, blink==1 | prev_blink==1 | after_blink==1)
+RS_blinks<- subset(RS_blinks, blink==1)
 
 nBlinks<- nrow(RS_blinks)
 
@@ -354,14 +361,14 @@ for(i in 1:nrow(RS_blinks)){
 
 # remove also blinks that did not occur next to return sweeps:
 
-raw_fix<- raw_fix[-which(raw_fix$blink==1 | raw_fix$prev_blink==1 | raw_fix$after_blink==1),]
+raw_fix<- raw_fix[-which(raw_fix$blink==1),]
 
 
 # confirm we got the correct num of trials:
 RS_blinks<- raw_fix[which(raw_fix$Rtn_sweep==1), ]
 nrow(RS_blinks)== nAllTrials- nBlinks- nNoRS- nDiscardedTrials
 
-RS_blinks<- subset(RS_blinks, blink==1 | prev_blink==1 | after_blink==1)
+RS_blinks<- subset(RS_blinks, blink==1)
 
 if(nrow(RS_blinks)==0){
   cat("GOOD!")
@@ -371,8 +378,7 @@ if(nrow(RS_blinks)==0){
 }
 
 table(raw_fix$blink)
-table(raw_fix$prev_blink)
-table(raw_fix$after_blink)
+
 # remove blink columns
 raw_fix$blink<- NULL
 raw_fix$prev_blink<- NULL
@@ -388,9 +394,14 @@ outliers<- subset(outliers, Rtn_sweep==1 | prev_RS==1 | next_RS==1)
 
 nOutliers<- nrow(outliers)
 
-for(i in 1:nrow(outliers)){
-  raw_fix<- raw_fix[-which(raw_fix$sub== outliers$sub[i] & raw_fix$item== outliers$item[i]), ]
+if(nOutliers>0){
+  
+  for(i in 1:nrow(outliers)){
+    raw_fix<- raw_fix[-which(raw_fix$sub== outliers$sub[i] & raw_fix$item== outliers$item[i]), ]
+  }
+   
 }
+
 
 # remove remaining outlier fixations (not next to return sweeps)
 raw_fix<- raw_fix[-which(raw_fix$fix_dur>1000),]
@@ -438,61 +449,67 @@ raw_fix$time_since_start<- NULL # no longer necessary
 raw_fix$prev_RS<- NULL
 raw_fix$next_RS<- NULL
 
-cl<- colnames(raw_fix)
-raw_fix<- raw_fix[, c(cl[1:15], cl[24:29], cl[16:23])]
+#cl<- colnames(raw_fix)
+#raw_fix<- raw_fix[, c(cl[1:15], cl[24:29], cl[16:23])]
 
 # We lost some fixations (e.g., due to blinks, etc.), so let's make sure we update prevX and prevChar
 # before calculating remaining measures below:
 
-nsubs<- unique(raw_fix$sub)
+# nsubs<- unique(raw_fix$sub)
+# 
+# new<- NULL
+# for(i in 1:length(nsubs)){ # for each subject..
+#   n<- subset(raw_fix, sub== nsubs[i])
+#   nitems<- unique(n$item)
+#   
+#   for(j in 1:length(nitems)){ # for each item..
+#     m<- subset(n, item== nitems[j])
+#     
+#     for(k in 1:nrow(m)){ # for each fixation
+#       
+#       if(k>1){
+#         
+#         if(is.na(m$SFIX[k])| is.na(m$SFIX[k-1])){
+#           next
+#         }
+#         
+#         if(m$prevX[k]!= m$xPos[k-1]){
+#           m$prevX[k]<- m$xPos[k-1]
+#           m$prevY[k]<- m$yPos[k-1]
+#           m$prevChar[k]<- m$char_line[k-1]
+#           cat(sprintf('updated sub %g item %g fix %g \n', m$sub[1], m$item[1], m$fix_num[k]))
+#         }
+#       }
+#     } # end of k
+#     
+#     new<- rbind(new, m)
+#     
+#   } # end of j
+# } # end of i
+# 
+# raw_fix<- new; rm(new)
+# 
 
-new<- NULL
-for(i in 1:length(nsubs)){ # for each subject..
-  n<- subset(raw_fix, sub== nsubs[i])
-  nitems<- unique(n$item)
-  
-  for(j in 1:length(nitems)){ # for each item..
-    m<- subset(n, item== nitems[j])
-    
-    for(k in 1:nrow(m)){ # for each fixation
-      if(k>1){
-        if(m$prevX[k]!= m$xPos[k-1]){
-          m$prevX[k]<- m$xPos[k-1]
-          m$prevY[k]<- m$yPos[k-1]
-          m$prevChar[k]<- m$char_line[k-1]
-          cat(sprintf('updated sub %g item %g fix %g \n', m$sub[1], m$item[1], m$fix_num[k]))
-        }
-      }
-    } # end of k
-    
-    new<- rbind(new, m)
-    
-  } # end of j
-} # end of i
-
-raw_fix<- new; rm(new)
-
-
-# add landing position relative to line start (in letters):
-raw_fix$LandStartLet<- raw_fix$char_line
-
-# landing position relative to line start (in degrees per visual angle)
-
-offset= 200 # x offset in pixels
-DPP<- 0.02461393513610085 # degree per pixel in the experiment
-
-raw_fix$LandStartVA<- (raw_fix$xPos - 200)*DPP
-
+# # add landing position relative to line start (in letters):
+# raw_fix$LandStartLet<- raw_fix$char_line
+# 
+# # landing position relative to line start (in degrees per visual angle)
+# 
+# offset= 200 # x offset in pixels
+# DPP<- 0.02461393513610085 # degree per pixel in the experiment
+# 
+# raw_fix$LandStartVA<- (raw_fix$xPos - 200)*DPP
+# 
 # code undersweep probability:
 raw_fix$undersweep_prob<- 0
 raw_fix$undersweep_prob[which(raw_fix$Rtn_sweep_type== "undersweep")]<- 1
 
 
 # code (absolute) launch site distance in letters:
-raw_fix$launchDistLet<- abs(raw_fix$char_line- raw_fix$prevChar)
+#raw_fix$launchDistLet<- abs(raw_fix$char_line- raw_fix$prevChar)
 
 # code (absolute) launch site distance in visual angle:
-raw_fix$launchDistVA<- abs(raw_fix$xPos-raw_fix$prevX)*DPP
+#raw_fix$launchDistVA<- abs(raw_fix$xPos-raw_fix$prevX)*DPP
 
 
 # recode saccade length:
@@ -526,50 +543,68 @@ for(i in 1:length(nsubs)){
 
 raw_fix<- new_dat
 
+
+# code corrective saccades:
+raw_fix$corr_landStart<-NA
+  
+for(i in 1:nrow(raw_fix)){
+  if(raw_fix$undersweep_prob[i]==1){
+    raw_fix$corr_landStart[i]<- raw_fix$char_line[i+1]
+  }
+}
+
+
+raw_fix$W1len<- ifelse(is.element(raw_fix$cond, c(3,4)), "long", "short")
+raw_fix$W2len<- ifelse(is.element(raw_fix$cond, c(2,4)), "long", "short")
+
+
 ##################################
 ## Finally, save data for analysis:
 Alldata<- raw_fix
 save(Alldata, file= "data/Alldata.Rda")
 write.csv(Alldata, "data/Alldata.csv")
 
-###
 RS<- subset(raw_fix, Rtn_sweep==1)
-
-# code launch site (as a function of end of line):
-RS$launchSite<- RS$prev_max_char_line- RS$prevChar
-
-# code launch site, but this time in visual angle:
-
-ppl<- 0
-lineEnd<- 0
-RS$launchSiteVA<- NA
-for(i in 1:nrow(RS)){
-  if(RS$cond[i]== 1 | RS$cond[i]== 3){
-    ppl<- 12 # small font
-  }else{
-    ppl<- 16 # big font
-  }
-  lineEnd<- 200+ RS$prev_max_char_line[i]*ppl
-  RS$launchSiteVA[i]<- (lineEnd - RS$prevX[i])*DPP
-}
-
-
 save(RS, file= "data/Return_sweep.Rda")
 write.csv(RS, file= "data/Return_sweep.csv")
 
+###
+# 
+# 
+# # code launch site (as a function of end of line):
+# RS$launchSite<- RS$prev_max_char_line- RS$prevChar
+# 
+# # code launch site, but this time in visual angle:
+# 
+# ppl<- 0
+# lineEnd<- 0
+# RS$launchSiteVA<- NA
+# for(i in 1:nrow(RS)){
+#   if(RS$cond[i]== 1 | RS$cond[i]== 3){
+#     ppl<- 12 # small font
+#   }else{
+#     ppl<- 16 # big font
+#   }
+#   lineEnd<- 200+ RS$prev_max_char_line[i]*ppl
+#   RS$launchSiteVA[i]<- (lineEnd - RS$prevX[i])*DPP
+# }
+# 
+# 
 
-# check validation points:
-val<- Validate(data_list = data_dir)
-
-val$x_deg<- abs(val$x_offset*DPP)
-val$y_deg<- abs(val$y_offset*DPP)
-
-library(reshape)
-
-Des<- melt(val, id=c('sub'), 
-                measure=c("x_deg", "y_deg"), na.rm=TRUE)
-m<- cast(Des, sub ~ variable
-              ,function(x) c(M=signif(mean(x),3)
-                             , SD= sd(x) ))
-
-t.test(m$x_deg_M, m$y_deg_M)
+# 
+# 
+# # check validation points:
+# val<- Validate(data_list = data_dir)
+# 
+# val$x_deg<- abs(val$x_offset*DPP)
+# val$y_deg<- abs(val$y_offset*DPP)
+# 
+# library(reshape)
+# 
+# Des<- melt(val, id=c('sub'), 
+#                 measure=c("x_deg", "y_deg"), na.rm=TRUE)
+# m<- cast(Des, sub ~ variable
+#               ,function(x) c(M=signif(mean(x),3)
+#                              , SD= sd(x) ))
+# 
+# t.test(m$x_deg_M, m$y_deg_M)
