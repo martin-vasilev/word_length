@@ -30,14 +30,24 @@ library(brms)
 
 # Return-sweep landing positions:
 
-bm1<- brm(formula = landStart ~ W1len*W2len + launchSite+ (W1len+W2len|sub) + (W1len+W2len|item), data = RS,
-          warmup = 1000, iter = 6000, chains = 10,  
-          sample_prior = TRUE, seed= 1234, 
-          prior =  c(set_prior('normal(0, 2)', class = 'b', coef= 'W1lenshort'),
-                     set_prior('normal(0, 2)', class = 'b', coef= 'W2lenshort'),
-                     set_prior('normal(0, 2)', class = 'b', coef= 'W1lenshort:W2lenshort'),
-                     set_prior('normal(0, 2)', class = 'b', coef= 'launchSite'),
-                     set_prior('normal(5, 5)', class = 'Intercept')))
+if(!file.exists('Models/bm1.Rda')){
+  
+  bm1<- brm(formula = landStart ~ W1len*W2len + launchSite+ (W1len+W2len|sub) + (W1len+W2len|item), data = RS,
+            warmup = 1000, iter = 6000, chains = 10,  
+            sample_prior = TRUE, seed= 1234, 
+            prior =  c(set_prior('normal(0, 2)', class = 'b', coef= 'W1lenshort'),
+                       set_prior('normal(0, 2)', class = 'b', coef= 'W2lenshort'),
+                       set_prior('normal(0, 2)', class = 'b', coef= 'W1lenshort:W2lenshort'),
+                       set_prior('normal(0, 2)', class = 'b', coef= 'launchSite'),
+                       set_prior('normal(5, 5)', class = 'Intercept')))
+  
+}else{
+  
+  load('Models/bm1.Rds')
+  
+}
+
+
 
 summary(bm1)
 
