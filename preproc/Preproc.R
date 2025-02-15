@@ -30,7 +30,7 @@ data_dir= "C:/Data/word_length/asc"
 ###########################
 
 if(!file.exists("data/Quest.Rda")){
-  Quest<- Question(data_list = data_dir, maxtrial = 92)
+  Quest<- Question(data_list = 'C:/Data/word_length/quest', maxtrial = 92)
   save(Quest, file= "data/Quest.Rda")
   write.csv2(Quest, "data/Quest.csv")
 } else{
@@ -608,3 +608,4 @@ write.csv(RS, file= "data/Return_sweep.csv")
 #                              , SD= sd(x) ))
 # 
 # t.test(m$x_deg_M, m$y_deg_M)
+
