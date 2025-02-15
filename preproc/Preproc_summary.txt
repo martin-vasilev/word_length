@@ -1,5 +1,5 @@
-- 5.29 percent of trials manually discarded due to tracking loss, etc.
-- 0.05 percent of trials discarded due to the lack of a return sweep in the trial
-- 5.29 percent of trials discarded due to blinks on or around return sweeps
+- 5.00 percent of trials manually discarded due to tracking loss, etc.
+- 0.04 percent of trials discarded due to the lack of a return sweep in the trial
+- 4.87 percent of trials discarded due to blinks on or around return sweeps
 - 0.00 percent of trials discarded due to outliers
-- 89.37 percent of trials remaining for analysis
+- 90.09 percent of trials remaining for analysis

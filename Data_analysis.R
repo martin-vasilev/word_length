@@ -41,6 +41,8 @@ if(!file.exists('Models/bm1.Rda')){
                        set_prior('normal(0, 2)', class = 'b', coef= 'launchSite'),
                        set_prior('normal(5, 5)', class = 'Intercept')))
   
+  save(bm1, file = 'Models/bm1.Rda')
+  
 }else{
   
   load('Models/bm1.Rds')
@@ -77,14 +79,23 @@ BF4 = hypothesis(bm1, hypothesis = 'launchSite = 0', seed= 1234)
 
 ## corrective saccade landing positions
 
-bm2<- brm(formula = corr_landStart ~ W1len*W2len + launchSite+ (W1len+W2len|sub) + (W1len+W2len|item), data = RS,
-          warmup = 1000, iter = 6000, chains = 10,  
-          sample_prior = TRUE, seed= 1234, 
-          prior =  c(set_prior('normal(0, 2)', class = 'b', coef= 'W1lenshort'),
-                     set_prior('normal(0, 2)', class = 'b', coef= 'W2lenshort'),
-                     set_prior('normal(0, 2)', class = 'b', coef= 'W1lenshort:W2lenshort'),
-                     set_prior('normal(0, 2)', class = 'b', coef= 'launchSite'),
-                     set_prior('normal(5, 5)', class = 'Intercept')))
+if(!file.exists('Models/bm2.Rmd')){
+  
+  bm2<- brm(formula = corr_landStart ~ W1len*W2len + launchSite+ (W1len+W2len|sub) + (W1len+W2len|item), data = RS,
+            warmup = 1000, iter = 6000, chains = 10,  
+            sample_prior = TRUE, seed= 1234, 
+            prior =  c(set_prior('normal(0, 2)', class = 'b', coef= 'W1lenshort'),
+                       set_prior('normal(0, 2)', class = 'b', coef= 'W2lenshort'),
+                       set_prior('normal(0, 2)', class = 'b', coef= 'W1lenshort:W2lenshort'),
+                       set_prior('normal(0, 2)', class = 'b', coef= 'launchSite'),
+                       set_prior('normal(5, 5)', class = 'Intercept')))  
+  
+  save(bm2, file = 'Models/bm2.Rda')
+}else{
+  load('Models/bm1.Rda')
+}
+
+
 
 summary(bm2)
 
