@@ -45,7 +45,7 @@ if(!file.exists('Models/bm1.Rda')){
   
 }else{
   
-  load('Models/bm1.Rds')
+  load('Models/bm1.Rda')
   
 }
 
@@ -92,7 +92,7 @@ if(!file.exists('Models/bm2.Rmd')){
   
   save(bm2, file = 'Models/bm2.Rda')
 }else{
-  load('Models/bm1.Rda')
+  load('Models/bm2.Rda')
 }
 
 
