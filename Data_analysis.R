@@ -9,6 +9,7 @@ library(brms)
 
 RS %>% group_by(W1len, W2len) %>%
   summarise(M_rs= mean(landStart),
+            SD_rs= sd(landStart),
             M_cs= mean(corr_landStart, na.rm= T))
 
 RS$W1len<- as.factor(RS$W1len)
@@ -77,9 +78,45 @@ BF4 = hypothesis(bm1, hypothesis = 'launchSite = 0', seed= 1234)
 1/BF4$hypothesis$Evid.Ratio
 
 
+library(ggeffects)
+
+model_results<- ggpredict(bm1, terms = c('W1len', 'W2len'))
+
+plot(model_results)
+
+model_results %>% ggplot(aes(x= x, y= predicted))+
+  geom_bar(stat= "identity")
+
+
+
+library(tidybayes)
+library(ggdist)
+
+get_variables(bm1)
+
+Posterior1<-bm1 %>%
+  spread_draws(b_Intercept, b_W1lenshort,b_W2lenshort, `b_W1lenshort:W2lenshort`) %>%
+  pivot_longer(cols = 5:7, names_to = 'condition', values_to = 'value')%>%
+ # mutate(condition_mean = b_Intercept + value) %>%
+  mutate(condition= as.factor(condition),
+         condition= fct_relevel(condition,"b_W1lenshort:W2lenshort",
+                                "b_W2lenshort", "b_W1lenshort"))%>%
+  ggplot(aes(y = condition, x = value)) +
+  stat_halfeye(color= 'darkred', alpha=0.75)+
+  theme_bw(26)+
+  scale_y_discrete(label = c('Word 1 length x\nWord 2 length',
+                             'Word 2 length\n(short vs long)',
+                             'Word 1 length\n(short vs long)'))+
+  labs(x= "Regression slope estimate [b]", y= "Condition", 
+       title = 'Return-sweep landing positions')+
+  theme(plot.title = element_text(hjust = 0.5))#,
+        #axis.title.y=element_blank(),
+        #axis.text.y=element_blank(),
+        #axis.ticks.y=element_blank())
+ 
 ## corrective saccade landing positions
 
-if(!file.exists('Models/bm2.Rmd')){
+if(!file.exists('Models/bm2.Rda')){
   
   bm2<- brm(formula = corr_landStart ~ W1len*W2len + launchSite+ (W1len+W2len|sub) + (W1len+W2len|item), data = RS,
             warmup = 1000, iter = 6000, chains = 10,  
@@ -123,4 +160,35 @@ BFc4 = hypothesis(bm2, hypothesis = 'launchSite = 0', seed= 1234)
 1/BFc4$hypothesis$Evid.Ratio
 
 
+Posterior2<-bm2 %>%
+  spread_draws(b_Intercept, b_W1lenshort,b_W2lenshort, `b_W1lenshort:W2lenshort`) %>%
+  pivot_longer(cols = 5:7, names_to = 'condition', values_to = 'value')%>%
+  # mutate(condition_mean = b_Intercept + value) %>%
+  mutate(condition= as.factor(condition),
+         condition= fct_relevel(condition,"b_W1lenshort:W2lenshort",
+                                "b_W2lenshort", "b_W1lenshort"))%>%
+  ggplot(aes(y = condition, x = value)) +
+  stat_halfeye(color= 'darkred', alpha=0.75)+
+  theme_bw(26)+
+  scale_y_discrete(label = c('Word 1 length x\nWord 2 length',
+                             'Word 2 length\n(short vs long)',
+                             'Word 1 length\n(short vs long)'))+
+  labs(x= "Regression slope estimate [b]", y= "Condition", 
+       title = 'Corrective saccade landing positions')+
+  theme(plot.title = element_text(hjust = 0.5))#,
+        #axis.title.y=element_blank(),
+        #axis.text.y=element_blank(),
+        #axis.ticks.y=element_blank())
+
+library(ggpubr)
+
+figure <- ggarrange(Posterior1, Posterior2, ncol = 1, nrow = 2)
+
+# figure<- figure +
+#   scale_y_discrete(label = c('Word 1 length x Word 2 length',
+#                              'Word 2 length (short vs long)',
+#                              'Word 1 length (short vs long)'))
+  
+
+ggsave(filename = 'Plots/posterior_plots.pdf', plot = figure, width = 10, height = 10)
 

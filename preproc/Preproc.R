@@ -32,7 +32,7 @@ data_dir= "C:/Data/word_length/asc"
 if(!file.exists("data/Quest.Rda")){
   Quest<- Question(data_list = 'C:/Data/word_length/quest', maxtrial = 92)
   save(Quest, file= "data/Quest.Rda")
-  write.csv2(Quest, "data/Quest.csv")
+  write.csv(Quest, "data/Quest.csv")
 } else{
   load("data/Quest.Rda")
 }
@@ -52,7 +52,7 @@ mQuest
 
 if(!file.exists("data/Trial_time.Rda")){
   
-  Trialt<- trialTime(data_list = data_dir, maxtrial = 100)
+  Trialt<- trialTime(data_list = data_dir, maxtrial = 92)
   save(Trialt, file= "data/Trial_time.Rda")
   write.csv2(Trialt, "data/Trial_time.csv")
 }else{
