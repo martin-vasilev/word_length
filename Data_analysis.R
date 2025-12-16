@@ -15,10 +15,12 @@ RS %>% group_by(W1len, W2len) %>%
 RS$W1len<- as.factor(RS$W1len)
 RS$W2len<- as.factor(RS$W2len)
 
-contrasts(RS$W1len)
-contrasts(RS$W2len)
+contrasts(RS$W1len)<- contr.sum(2)
+contrasts(RS$W2len)<-  contr.sum(2)
 
-summary(m1<-lmer(landStart ~ W1len*W2len +(W2len|sub)+(1|item)+launchSite,
+
+
+summary(m1<-lmer(landStart ~ W1len*W2len +(W1len+W2len||sub)+(0+W1len+W2len||item)+launchSite,
                  data= RS))
 
 library(ggeffects)
@@ -33,13 +35,10 @@ library(brms)
 
 if(!file.exists('Models/bm1.Rda')){
   
-  bm1<- brm(formula = landStart ~ W1len*W2len + launchSite+ (W1len+W2len|sub) + (W1len+W2len|item), data = RS,
+  bm1<- brm(formula = landStart ~ W1len*W2len + launchSite+(W1len+W2len|sub) + (1|item), data = RS, # (W1len+W2len|sub) + (W1len+W2len|item), data = RS,
             warmup = 1000, iter = 6000, chains = 10,  
             sample_prior = TRUE, seed= 1234, 
-            prior =  c(set_prior('normal(0, 2)', class = 'b', coef= 'W1lenshort'),
-                       set_prior('normal(0, 2)', class = 'b', coef= 'W2lenshort'),
-                       set_prior('normal(0, 2)', class = 'b', coef= 'W1lenshort:W2lenshort'),
-                       set_prior('normal(0, 2)', class = 'b', coef= 'launchSite'),
+            prior =  c(set_prior('normal(0, 2)', class = 'b'),
                        set_prior('normal(5, 5)', class = 'Intercept')))
   
   save(bm1, file = 'Models/bm1.Rda')
@@ -61,15 +60,15 @@ summary(bm1)
 # Think BF_10 reporting is somewhat more common
 
 # W1 length:
-BF1 = hypothesis(bm1, hypothesis = 'W1lenshort = 0', seed= 1234)
+BF1 = hypothesis(bm1, hypothesis = 'W1len1 = 0', seed= 1234)
 1/BF1$hypothesis$Evid.Ratio
 
 # W2 length:
-BF2 = hypothesis(bm1, hypothesis = 'W2lenshort = 0', seed= 1234)
+BF2 = hypothesis(bm1, hypothesis = 'W2len1 = 0', seed= 1234)
 1/BF2$hypothesis$Evid.Ratio
 
 # Interaction:
-BF3 = hypothesis(bm1, hypothesis = 'W1lenshort:W2lenshort = 0', seed= 1234)
+BF3 = hypothesis(bm1, hypothesis = 'W1len1:W2len1 = 0', seed= 1234)
 1/BF3$hypothesis$Evid.Ratio
 
 
@@ -102,6 +101,7 @@ Posterior1<-bm1 %>%
          condition= fct_relevel(condition,"b_W1lenshort:W2lenshort",
                                 "b_W2lenshort", "b_W1lenshort"))%>%
   ggplot(aes(y = condition, x = value)) +
+  geom_vline(xintercept = 0, linetype=2)+
   stat_halfeye(color= 'darkred', alpha=0.75)+
   theme_bw(26)+
   scale_y_discrete(label = c('Word 1 length x\nWord 2 length',

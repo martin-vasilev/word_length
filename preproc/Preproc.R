@@ -25,6 +25,7 @@ if('EMreading' %in% rownames(installed.packages())==FALSE){
 
 data_dir= "C:/Data/word_length/asc"
 
+
 ###########################
 # Comprehension accuracy: #
 ###########################

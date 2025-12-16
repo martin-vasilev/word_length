@@ -1,0 +1,222 @@
+---
+title: Do readers use word length information to guide their eyes to a new line of
+  text?
+author: "Rachel Lee, Sumaya Musse, Adam Parker, Martin Vasilev"
+bibliography: references.bib
+output:
+  pdf_document: default
+  html_document:
+    df_print: paged
+csl: apa.csl
+---
+
+<style>
+table {
+  border-collapse: collapse;
+}
+
+th, td {
+  border: none;
+  padding: 6px;
+}
+
+thead {
+  border-top: 2px solid black;
+  border-bottom: 1px solid black;
+}
+
+tbody tr:last-child {
+  border-bottom: 2px solid black;
+}
+</style>
+
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+
+dir= "C:/Users/Martin/Documents/R/word_length"
+```
+
+## Introduction
+
+
+```{r, include=FALSE}
+# Load packages:
+library(tidyverse)
+library(readxl)
+```
+
+## Method
+
+### Participants
+
+```{r subjects, echo=FALSE, include=FALSE}
+# load in participant information:
+
+
+
+
+```
+
+
+XX English speakers (XX male, XX female) were recruited from the London UCL area to participate in the study for a payment of £7.50. Their average age was XX years (SD= XX years; range= XX-XX years). Participants reported normal (or corrected-to-normal) vision and no history of reading disorders. The study was approved by the Research Ethics Committee chair at the Department of Experimental Psychology, UCL (# EP_2024_01) 
+
+### Materials
+
+The reading materials consisted of 92 sentences written specifically for this study. An example of the stimuli is illustrated in Table 1.
+
+```{r materials, echo=FALSE, include=FALSE}
+# load in participant information:
+
+
+corpus<- read_csv(paste(dir,"/corpus/norming/corpus_with_norms.csv", sep=''))
+
+remove_items= c(43, 50) 
+# 43: short words have 6 letters
+
+corpus<- corpus[-which(is.element(corpus$item, remove_items)), ]
+
+final_corpus <- read_excel(paste(dir, "/corpus/final_corpus.xlsx",sep= ''))
+
+
+final_corpus$w1_predictability<- NA
+final_corpus$w2_predictability<- NA
+
+
+for(i in 1:nrow(final_corpus)){
+  coln<- which(corpus$`1WRD`== final_corpus$`1WRD`[i] & corpus$`2WRD`== final_corpus$`2WRD`[i])
+ 
+  if(length(coln)==1){
+    final_corpus$w1_predictability[i]<- corpus$w1_predictability[coln]
+    final_corpus$w2_predictability[i]<- corpus$w2_predictability[coln]
+  }
+   
+}
+
+corpus= final_corpus
+rm(final_corpus)
+
+
+corpus$w1_predictability[93]<- 0
+corpus$w2_predictability[93]<- 0
+corpus$w1_predictability[95]<- 0
+corpus$w2_predictability[95]<- 0
+
+###### FREQUENCY:
+
+freq1<- corpus[,c('item', 'word1', '1WRD', 'w1_freq')]
+freq1<- freq1 %>% group_by(item) %>% distinct()
+freq1$target_word= 'First'
+colnames(freq1)<- c('item', 'length', 'word', 'freq', 'target_word')
+
+freq2<- corpus[,c('item', 'word2', '2WRD', 'w2_freq')]
+freq2<- freq2 %>% group_by(item) %>% distinct()
+freq2$target_word= 'Second'
+colnames(freq2)<- c('item', 'length', 'word', 'freq', 'target_word')
+
+freq<- rbind(freq1, freq2); rm(freq1, freq2)
+
+
+freq_data<- freq %>% group_by(length)%>% count(word) 
+
+
+freq = freq[!duplicated(freq$word),]
+
+freq$freq<- as.numeric(freq$freq)
+
+
+descr_freq<-  freq%>% group_by(target_word, length) %>% 
+  summarise(mean= mean(freq), sd= sd(freq),
+            min= min(freq), max= max(freq))
+
+# Word 1 comparison:
+t1_w1_s<- freq[which(freq$target_word=="First" & freq$length== 'short'),]
+t2_w1_l<- freq[which(freq$target_word=="First" & freq$length== 'long'),]
+
+freq_test_w1<- t.test(t1_w1_s$freq, t2_w1_l$freq)
+
+
+# Word 2 comparison:
+t1_w2_s<- freq[which(freq$target_word=="Second" & freq$length== 'short'),]
+t2_w2_l<- freq[which(freq$target_word=="Second" & freq$length== 'long'),]
+
+freq_test_w2<- t.test(t1_w2_s$freq, t2_w2_l$freq)
+
+
+#### PREDICTABILITY:
+
+pred1<- corpus[, c('item', 'word1', '1WRD', 'w1_predictability')]
+pred1<- pred1 %>% group_by(item) #%>% distinct()
+pred1$target_word= 'First'
+colnames(pred1)<- c('item', 'length', 'word', 'predict', 'target_word')
+
+pred2<- corpus[, c('item', 'word2', '2WRD', 'w2_predictability')]
+pred2<- pred2 %>% group_by(item) #%>% distinct()
+pred2$target_word= 'Second'
+colnames(pred2)<- c('item', 'length', 'word', 'predict', 'target_word')
+
+pred<- rbind(pred1, pred2); rm(pred1, pred2)
+
+descr_pred<- pred%>% group_by(target_word, length) %>% 
+  summarise(mean= mean(predict), sd= sd(predict),
+            min= min(predict), max= max(predict))
+
+
+# Word 1 comparison:
+t1_w1_ps<- pred[which(pred$target_word=="First" & pred$length== 'short'),]
+t2_w1_pl<- pred[which(pred$target_word=="First" & pred$length== 'long'),]
+
+pred_test_w1<- t.test(t1_w1_ps$predict, t2_w1_pl$predict)
+
+
+# Word 2 comparison:
+t1_w2_ps<- pred[which(pred$target_word=="Second" & pred$length== 'short'),]
+t2_w2_pl<- pred[which(pred$target_word=="Second" & pred$length== 'long'),]
+
+pred_test_w2<- t.test(t1_w2_ps$predict, t2_w2_pl$predict)
+
+
+####### WORD LENGTH:
+freq$word_length= nchar(freq$word)
+
+descr_length<- freq%>% group_by(target_word, length) %>% 
+  summarise(mean= mean(word_length), sd= sd(word_length),
+            min= min(word_length), max= max(word_length))
+
+
+# Word 1 comparison:
+t1_w1_ls<- freq[which(freq$target_word=="First" & freq$length== 'short'),]
+t2_w1_pl<- freq[which(freq$target_word=="First" & freq$length== 'long'),]
+
+pred_test_w1<- t.test(t1_w1_ps$predict, t2_w1_pl$predict)
+
+
+```
+
+The short and long conditions were matched on lexical frequency (Word 1: *t*(`r round(freq_test_w1$parameter,2)`)= `r round(freq_test_w1$statistic,2)`, *p*= `r round(freq_test_w1$p.value,2)`; Word 2: *t*(`r round(freq_test_w2$parameter,2)`)= `r round(freq_test_w2$statistic,2)`, *p*= `r round(freq_test_w2$p.value,2)`) and close-form predictability (Word 1: *t*(`r round(pred_test_w1$parameter,2)`)= `r round(pred_test_w1$statistic,2)`, *p*= `r round(pred_test_w1$p.value,2)`; Word 2: *t*(`r round(pred_test_w2$parameter,2)`)= `r round(pred_test_w2$statistic,2)`, *p*= `r round(pred_test_w2$p.value,2)`), but otherwise differed based on their word length ().
+
+\
+
+**Table 1**  
+*Descriptive Statistics for the Two Target Words*
+
+**First target word**
+
+| Variable | Short (Mean) | Short (SD) | Short (Min) | Short (Max) | Long (Mean) | Long (SD) | Long (Min) | Long (Max) |
+|:---------:|:------------:|:----------:|:-----------:|:-----------:|:-----------:|:---------:|:----------:|:----------:|
+| Word length (letters) | `r descr_length %>% filter(target_word== 'First' &length== 'short') %>% pull(mean)%>% round(2)` | `r descr_length %>% filter(target_word== 'First' &length== 'short') %>% pull(sd)%>% round(2)` | `r descr_length %>% filter(target_word== 'First' &length== 'short') %>% pull(min)%>% round(2)` | `r descr_length %>% filter(target_word== 'First' &length== 'short') %>% pull(max)%>% round(2)` | `r descr_length %>% filter(target_word== 'First' &length== 'long') %>% pull(mean)%>% round(2)` | `r descr_length %>% filter(target_word== 'First' &length== 'long') %>% pull(sd)%>% round(2)` | `r descr_length %>% filter(target_word== 'First' &length== 'long') %>% pull(min)%>% round(2)` | `r descr_length %>% filter(target_word== 'First' &length== 'long') %>% pull(max)%>% round(2)` |
+| Word frequency (Zipf) | `r descr_freq %>% filter(target_word== 'First' &length== 'short') %>% pull(mean)%>% round(2)` | `r descr_freq %>% filter(target_word== 'First' &length== 'short') %>% pull(sd)%>% round(2)`  | `r descr_freq %>% filter(target_word== 'First' &length== 'short') %>% pull(min)%>% round(2)`  | `r descr_freq %>% filter(target_word== 'First' &length== 'short') %>% pull(max)%>% round(2)`  | `r descr_freq %>% filter(target_word== 'First' &length== 'long') %>% pull(mean)%>% round(2)` | `r descr_freq %>% filter(target_word== 'First' &length== 'long') %>% pull(sd)%>% round(2)` | `r descr_freq %>% filter(target_word== 'First' &length== 'long') %>% pull(min)%>% round(2)` | `r descr_freq %>% filter(target_word== 'First' &length== 'long') %>% pull(max)%>% round(2)` |
+| Word predictability | `r descr_pred %>% filter(target_word== 'First' &length== 'short') %>% pull(mean)%>% round(2)` | `r descr_pred %>% filter(target_word== 'First' &length== 'short') %>% pull(sd)%>% round(2)`  | `r descr_pred %>% filter(target_word== 'First' &length== 'short') %>% pull(min)%>% round(2)`  | `r descr_pred %>% filter(target_word== 'First' &length== 'short') %>% pull(max)%>% round(2)`  | `r descr_pred %>% filter(target_word== 'First' &length== 'long') %>% pull(mean)%>% round(2)` | `r descr_pred %>% filter(target_word== 'First' &length== 'long') %>% pull(sd)%>% round(2)` | `r descr_pred %>% filter(target_word== 'First' &length== 'long') %>% pull(min)%>% round(2)` | `r descr_pred %>% filter(target_word== 'First' &length== 'long') %>% pull(max)%>% round(2)` |
+
+
+**Second target word**
+
+| Variable | Short (Mean) | Short (SD) | Short (Min) | Short (Max) | Long (Mean) | Long (SD) | Long (Min) | Long (Max) |
+|:---------:|:------------:|:----------:|:-----------:|:-----------:|:-----------:|:---------:|:----------:|:----------:|
+| Word length (letters) | `r descr_length %>% filter(target_word== 'Second' &length== 'short') %>% pull(mean)%>% round(2)` | `r descr_length %>% filter(target_word== 'Second' &length== 'short') %>% pull(sd)%>% round(2)` | `r descr_length %>% filter(target_word== 'Second' &length== 'short') %>% pull(min)%>% round(2)` | `r descr_length %>% filter(target_word== 'Second' &length== 'short') %>% pull(max)%>% round(2)` | `r descr_length %>% filter(target_word== 'Second' &length== 'long') %>% pull(mean)%>% round(2)` | `r descr_length %>% filter(target_word== 'Second' &length== 'long') %>% pull(sd)%>% round(2)` | `r descr_length %>% filter(target_word== 'Second' &length== 'long') %>% pull(min)%>% round(2)` | `r descr_length %>% filter(target_word== 'Second' &length== 'long') %>% pull(max)%>% round(2)` |
+| Word frequency (Zipf) | `r descr_freq %>% filter(target_word== 'Second' &length== 'short') %>% pull(mean)%>% round(2)` | `r descr_freq %>% filter(target_word== 'Second' &length== 'short') %>% pull(sd)%>% round(2)`  | `r descr_freq %>% filter(target_word== 'Second' &length== 'short') %>% pull(min)%>% round(2)`  | `r descr_freq %>% filter(target_word== 'Second' &length== 'short') %>% pull(max)%>% round(2)`  | `r descr_freq %>% filter(target_word== 'Second' &length== 'long') %>% pull(mean)%>% round(2)` | `r descr_freq %>% filter(target_word== 'Second' &length== 'long') %>% pull(sd)%>% round(2)` | `r descr_freq %>% filter(target_word== 'Second' &length== 'long') %>% pull(min)%>% round(2)` | `r descr_freq %>% filter(target_word== 'Second' &length== 'long') %>% pull(max)%>% round(2)` |
+| Word predictability | `r descr_pred %>% filter(target_word== 'Second' &length== 'short') %>% pull(mean)%>% round(2)` | `r descr_pred %>% filter(target_word== 'Second' &length== 'short') %>% pull(sd)%>% round(2)`  | `r descr_pred %>% filter(target_word== 'Second' &length== 'short') %>% pull(min)%>% round(2)`  | `r descr_pred %>% filter(target_word== 'Second' &length== 'short') %>% pull(max)%>% round(2)`  | `r descr_pred %>% filter(target_word== 'Second' &length== 'long') %>% pull(mean)%>% round(2)` | `r descr_pred %>% filter(target_word== 'Second' &length== 'long') %>% pull(sd)%>% round(2)` | `r descr_pred %>% filter(target_word== 'Second' &length== 'long') %>% pull(min)%>% round(2)` | `r descr_pred %>% filter(target_word== 'Second' &length== 'long') %>% pull(max)%>% round(2)` |
+
+\
+
+
