@@ -4,10 +4,13 @@ title: Do readers use word length information to guide their eyes to a new line 
 author: "Rachel Lee, Sumaya Musse, Adam Parker, Martin Vasilev"
 bibliography: references.bib
 output:
-  pdf_document: default
   html_document:
     df_print: paged
+  pdf_document: default
 csl: apa.csl
+header-includes:
+  - \usepackage{setspace}
+  - \doublespacing
 ---
 
 <style>
@@ -28,6 +31,7 @@ thead {
 tbody tr:last-child {
   border-bottom: 2px solid black;
 }
+
 </style>
 
 
@@ -47,23 +51,30 @@ library(readxl)
 ```
 
 ## Method
+The study protocol was pre-registered prior to data collection (https://osf.io/vntsj/overview). 
 
 ### Participants
 
 ```{r subjects, echo=FALSE, include=FALSE}
 # load in participant information:
 
+subs <- read_excel(paste(dir, "/data/Participant_info.xlsx", sep=''))
 
+# Prolific norming subjects:
+Prolific_subs <- read_csv(paste(dir, "/corpus/norming/demographic_data.csv", sep= ''))
 
 
 ```
 
 
-XX English speakers (XX male, XX female) were recruited from the London UCL area to participate in the study for a payment of £7.50. Their average age was XX years (SD= XX years; range= XX-XX years). Participants reported normal (or corrected-to-normal) vision and no history of reading disorders. The study was approved by the Research Ethics Committee chair at the Department of Experimental Psychology, UCL (# EP_2024_01) 
+A total of `r nrow(subs)` English speakers (`r subs %>% filter(Gender=="M") %>% nrow()` male, `r subs %>% filter(Gender=="F") %>% nrow()` female, `r subs %>% filter(Gender=="NB") %>% nrow()` non-binary) were recruited from the London UCL area to participate in the study for a payment of £7.50. Their average age was `r round(mean(subs$Age),2)` years (*SD*= `r round(sd(subs$Age),2)` years; *range*= `r round(min(subs$Age),2)` - `r round(max(subs$Age),2)` years). Participants reported normal (or corrected-to-normal) vision and no history of reading disorders. The study was approved by the Research Ethics Committee chair at the Department of Experimental Psychology, UCL (# EP_2024_01).
 
-### Materials
+The final sample size was determined using Bayesian sequential sampling [@schonbrodt2017sequential] during data collection. After an initial sample of *N*= 40, Bayes Factors (BFs) were calculated for the two dependent variables (return-sweep landing positions and corrective saccade landing positions). Data collection then continued by checking the BFs every 4 participants (1 counterbalanced run of the experiment) until all slope coefficients had a BF of >3 or <1/3, or until *N*= 100 was reached, whichever came first.
 
-The reading materials consisted of 92 sentences written specifically for this study. An example of the stimuli is illustrated in Table 1.
+### Design and Materials
+
+The study had 2 (*Word 1 length*: short vs long) x 2 (*Word 2 length*: short vs long) within-subject design.
+The reading materials consisted of 92 declarative sentences written specifically for this study (23 per condition). The sentences all spanned two lines of text. The length of the first two words on the second line were experimentally manipulated to differ in their length, but were otherwise matched on their lexical frequency and predictability given the preceding context. Lexical frequencies were measured with the SUBTLEX-UK database [@van2014subtlex]. Word predictabilities were generated with closed-form norming [@taylor1953cloze] using an independent sample of participants recruited from Prolific.com (*N=* `r nrow(Prolific_subs)`, `r Prolific_subs %>% filter(gender=='female') %>% nrow()` female, `r Prolific_subs %>% filter(gender=='male') %>% nrow()` male, `r Prolific_subs %>% filter(gender=='other') %>% nrow()` non-binary; Mean~age~= `r round(mean(Prolific_subs$age),2)` years, SD~age~= `r round(sd(Prolific_subs$age),2)` years, range `r round(min(Prolific_subs$age),2)`-`r round(max(Prolific_subs$age),2)` years). An example sentence is shown in Figure 1 and the descriptive statistics for the two target words are shown in Table 1.
 
 ```{r materials, echo=FALSE, include=FALSE}
 # load in participant information:
@@ -220,3 +231,4 @@ The short and long conditions were matched on lexical frequency (Word 1: *t*(`r 
 \
 
 
+# References
