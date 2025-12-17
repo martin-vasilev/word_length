@@ -4,13 +4,14 @@ title: Do readers use word length information to guide their eyes to a new line 
 author: "Rachel Lee, Sumaya Musse, Adam Parker, Martin Vasilev"
 bibliography: references.bib
 output:
+  pdf_document: default
+  word_document: default
   html_document:
     df_print: paged
-  pdf_document: default
 csl: apa.csl
 header-includes:
-  - \usepackage{setspace}
-  - \doublespacing
+- \usepackage{setspace}
+- \doublespacing
 ---
 
 <style>
@@ -48,6 +49,8 @@ dir= "C:/Users/Martin/Documents/R/word_length"
 # Load packages:
 library(tidyverse)
 library(readxl)
+library(knitr)
+library(kableExtra)
 ```
 
 ## Method
@@ -74,7 +77,42 @@ The final sample size was determined using Bayesian sequential sampling [@schonb
 ### Design and Materials
 
 The study had 2 (*Word 1 length*: short vs long) x 2 (*Word 2 length*: short vs long) within-subject design.
-The reading materials consisted of 92 declarative sentences written specifically for this study (23 per condition). The sentences all spanned two lines of text. The length of the first two words on the second line were experimentally manipulated to differ in their length, but were otherwise matched on their lexical frequency and predictability given the preceding context. Lexical frequencies were measured with the SUBTLEX-UK database [@van2014subtlex]. Word predictabilities were generated with closed-form norming [@taylor1953cloze] using an independent sample of participants recruited from Prolific.com (*N=* `r nrow(Prolific_subs)`, `r Prolific_subs %>% filter(gender=='female') %>% nrow()` female, `r Prolific_subs %>% filter(gender=='male') %>% nrow()` male, `r Prolific_subs %>% filter(gender=='other') %>% nrow()` non-binary; Mean~age~= `r round(mean(Prolific_subs$age),2)` years, SD~age~= `r round(sd(Prolific_subs$age),2)` years, range `r round(min(Prolific_subs$age),2)`-`r round(max(Prolific_subs$age),2)` years). An example sentence is shown in Figure 1 and the descriptive statistics for the two target words are shown in Table 1.
+The reading materials consisted of 92 declarative sentences written specifically for this study (23 per condition). The sentences all spanned two lines of text. The length of the first two words on the second line were experimentally manipulated to differ in their length, but were otherwise matched on their lexical frequency and predictability given the preceding context. Lexical frequencies were measured with the SUBTLEX-UK database [@van2014subtlex]. Word predictabilities were generated with closed-form norming [@taylor1953cloze] using an independent sample of participants recruited from Prolific.com (*N=* `r nrow(Prolific_subs)`, `r Prolific_subs %>% filter(gender=='female') %>% nrow()` female, `r Prolific_subs %>% filter(gender=='male') %>% nrow()` male, `r Prolific_subs %>% filter(gender=='other') %>% nrow()` non-binary; Mean~age~= `r round(mean(Prolific_subs$age),2)` years, SD~age~= `r round(sd(Prolific_subs$age),2)` years, range: `r round(min(Prolific_subs$age),2)`-`r round(max(Prolific_subs$age),2)` years). An example sentence is shown in Table 1 and the descriptive statistics for the two target words are shown in Table 2.
+
+\
+
+Table 1 \
+*An Example Sentence Used in the Study*
+
+```{r echo=FALSE}
+
+table_data <- data.frame(
+  `First word`  = c("short", "short", "long", "long"),
+  `Second word` = c("short", "long", "short", "long"),
+  Sentence = c(
+    "The company banquet yesterday offered a selection of\\\\\\\\\\underline{fancy wines} and several delicious desserts.",
+    "The company banquet yesterday offered a selection of\\\\\\\\\\underline{fancy cocktails} and two delicious desserts.",
+    "The company banquet yesterday offered a selection of\\\\\\\\\\underline{expensive wines} and two delicious desserts.",
+    "The company banquet yesterday offered a selection of\\\\\\\\\\underline{expensive cocktails} and delicious desserts."
+  )
+)
+
+colnames(table_data) <- c("First word", "Second word", "Sentence")
+
+table_data$Sentence <- cell_spec(
+  table_data$Sentence,
+  font = "Consolas"
+)
+
+kable(table_data, format = "latex", escape = FALSE, booktabs = TRUE) %>%
+  column_spec(3, 
+              extra_css = "font-family: Consolas, 'Courier New', monospace;")%>%
+  row_spec(0, align = "center")
+
+```
+*Note*: The two target words are underlined for illustration purposes, but they appeared normally in the text.
+
+\
 
 ```{r materials, echo=FALSE, include=FALSE}
 # load in participant information:
@@ -197,18 +235,24 @@ descr_length<- freq%>% group_by(target_word, length) %>%
 
 # Word 1 comparison:
 t1_w1_ls<- freq[which(freq$target_word=="First" & freq$length== 'short'),]
-t2_w1_pl<- freq[which(freq$target_word=="First" & freq$length== 'long'),]
+t2_w1_ll<- freq[which(freq$target_word=="First" & freq$length== 'long'),]
 
-pred_test_w1<- t.test(t1_w1_ps$predict, t2_w1_pl$predict)
+length_test_w1<- t.test(t1_w1_ls$word_length, t2_w1_ll$word_length)
+
+# Word 1 comparison:
+t1_w2_ls<- freq[which(freq$target_word=="Second" & freq$length== 'short'),]
+t2_w2_ll<- freq[which(freq$target_word=="Second" & freq$length== 'long'),]
+
+length_test_w2<- t.test(t1_w2_ls$word_length, t2_w2_ll$word_length)
 
 
 ```
 
-The short and long conditions were matched on lexical frequency (Word 1: *t*(`r round(freq_test_w1$parameter,2)`)= `r round(freq_test_w1$statistic,2)`, *p*= `r round(freq_test_w1$p.value,2)`; Word 2: *t*(`r round(freq_test_w2$parameter,2)`)= `r round(freq_test_w2$statistic,2)`, *p*= `r round(freq_test_w2$p.value,2)`) and close-form predictability (Word 1: *t*(`r round(pred_test_w1$parameter,2)`)= `r round(pred_test_w1$statistic,2)`, *p*= `r round(pred_test_w1$p.value,2)`; Word 2: *t*(`r round(pred_test_w2$parameter,2)`)= `r round(pred_test_w2$statistic,2)`, *p*= `r round(pred_test_w2$p.value,2)`), but otherwise differed based on their word length ().
+The short and long word conditions were matched on lexical frequency (Word 1: *t*(`r round(freq_test_w1$parameter,2)`)= `r round(freq_test_w1$statistic,2)`, *p*= `r round(freq_test_w1$p.value,2)`; Word 2: *t*(`r round(freq_test_w2$parameter,2)`)= `r round(freq_test_w2$statistic,2)`, *p*= `r round(freq_test_w2$p.value,2)`) and close-form predictability (Word 1: *t*(`r round(pred_test_w1$parameter,2)`)= `r round(pred_test_w1$statistic,2)`, *p*= `r round(pred_test_w1$p.value,2)`; Word 2: *t*(`r round(pred_test_w2$parameter,2)`)= `r round(pred_test_w2$statistic,2)`, *p*= `r round(pred_test_w2$p.value,2)`), but otherwise differed based on their word length ().
 
 \
 
-**Table 1**  
+Table 2  
 *Descriptive Statistics for the Two Target Words*
 
 **First target word**
