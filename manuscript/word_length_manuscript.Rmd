@@ -1,17 +1,26 @@
 ---
-title: Do readers use word length information to guide their eyes to a new line of
-  text?
-author: "Rachel Lee, Sumaya Musse, Adam Parker, Martin Vasilev"
+title: >
+  Do readers use word length information to guide their eyes to a new line of text?
+author:
+  - Rachel Lee, Sumaya Musse, Al-Haitham Miah, Hainuo Wang
+  - Adam Parker, Martin Vasilev
+
+
 bibliography: references.bib
 output:
-  pdf_document: default
-  word_document: default
+  pdf_document:
+    latex_engine: xelatex
   html_document:
     df_print: paged
-csl: apa.csl
 header-includes:
-- \usepackage{setspace}
-- \doublespacing
+  - \usepackage{fontspec}
+  - \setmainfont{Times New Roman}
+  - \setmonofont{Consolas}
+  - \usepackage{setspace}
+  - \doublespacing
+csl: apa.csl
+fontsize: 12pt
+geometry: margin=1in
 ---
 
 <style>
@@ -21,7 +30,7 @@ table {
 
 th, td {
   border: none;
-  padding: 6px;
+  padding: 2px;
 }
 
 thead {
@@ -33,6 +42,10 @@ tbody tr:last-child {
   border-bottom: 2px solid black;
 }
 
+.center {
+  text-align: center;
+}
+
 </style>
 
 
@@ -42,7 +55,7 @@ knitr::opts_chunk$set(echo = TRUE)
 dir= "C:/Users/Martin/Documents/R/word_length"
 ```
 
-## Introduction
+
 
 
 ```{r, include=FALSE}
@@ -50,13 +63,16 @@ dir= "C:/Users/Martin/Documents/R/word_length"
 library(tidyverse)
 library(readxl)
 library(knitr)
-library(kableExtra)
+#library(kableExtra)
 ```
 
-## Method
+\begin{center}
+\section*{Method}
+\end{center}
+
 The study protocol was pre-registered prior to data collection (https://osf.io/vntsj/overview). 
 
-### Participants
+## Participants
 
 ```{r subjects, echo=FALSE, include=FALSE}
 # load in participant information:
@@ -74,42 +90,16 @@ A total of `r nrow(subs)` English speakers (`r subs %>% filter(Gender=="M") %>% 
 
 The final sample size was determined using Bayesian sequential sampling [@schonbrodt2017sequential] during data collection. After an initial sample of *N*= 40, Bayes Factors (BFs) were calculated for the two dependent variables (return-sweep landing positions and corrective saccade landing positions). Data collection then continued by checking the BFs every 4 participants (1 counterbalanced run of the experiment) until all slope coefficients had a BF of >3 or <1/3, or until *N*= 100 was reached, whichever came first.
 
-### Design and Materials
+## Design and Materials
 
 The study had 2 (*Word 1 length*: short vs long) x 2 (*Word 2 length*: short vs long) within-subject design.
-The reading materials consisted of 92 declarative sentences written specifically for this study (23 per condition). The sentences all spanned two lines of text. The length of the first two words on the second line were experimentally manipulated to differ in their length, but were otherwise matched on their lexical frequency and predictability given the preceding context. Lexical frequencies were measured with the SUBTLEX-UK database [@van2014subtlex]. Word predictabilities were generated with closed-form norming [@taylor1953cloze] using an independent sample of participants recruited from Prolific.com (*N=* `r nrow(Prolific_subs)`, `r Prolific_subs %>% filter(gender=='female') %>% nrow()` female, `r Prolific_subs %>% filter(gender=='male') %>% nrow()` male, `r Prolific_subs %>% filter(gender=='other') %>% nrow()` non-binary; Mean~age~= `r round(mean(Prolific_subs$age),2)` years, SD~age~= `r round(sd(Prolific_subs$age),2)` years, range: `r round(min(Prolific_subs$age),2)`-`r round(max(Prolific_subs$age),2)` years). An example sentence is shown in Table 1 and the descriptive statistics for the two target words are shown in Table 2.
+The reading materials consisted of 92 declarative sentences written specifically for this study (23 per condition). The sentences all spanned two lines of text. The length of the first two words on the second line were experimentally manipulated to differ in their length, but were otherwise matched on their lexical frequency and predictability given the preceding context. Lexical frequencies were measured with the SUBTLEX-UK database [@VanHeuven2014]. Word predictabilities were generated with closed-form norming [@taylor1953cloze] using an independent sample of participants recruited from Prolific.com (*N=* `r nrow(Prolific_subs)`, `r Prolific_subs %>% filter(gender=='female') %>% nrow()` female, `r Prolific_subs %>% filter(gender=='male') %>% nrow()` male, `r Prolific_subs %>% filter(gender=='other') %>% nrow()` non-binary; Mean~age~= `r round(mean(Prolific_subs$age),2)` years, SD~age~= `r round(sd(Prolific_subs$age),2)` years, range: `r round(min(Prolific_subs$age),2)`-`r round(max(Prolific_subs$age),2)` years). An example sentence is shown in Fugure 1 and the descriptive statistics for the two target words are shown in Table 1.
 
 \
+Figure 1 \
+\textit{An Example Sentence Used in the Study}
 
-Table 1 \
-*An Example Sentence Used in the Study*
-
-```{r echo=FALSE}
-
-table_data <- data.frame(
-  `First word`  = c("short", "short", "long", "long"),
-  `Second word` = c("short", "long", "short", "long"),
-  Sentence = c(
-    "The company banquet yesterday offered a selection of\\\\\\\\\\underline{fancy wines} and several delicious desserts.",
-    "The company banquet yesterday offered a selection of\\\\\\\\\\underline{fancy cocktails} and two delicious desserts.",
-    "The company banquet yesterday offered a selection of\\\\\\\\\\underline{expensive wines} and two delicious desserts.",
-    "The company banquet yesterday offered a selection of\\\\\\\\\\underline{expensive cocktails} and delicious desserts."
-  )
-)
-
-colnames(table_data) <- c("First word", "Second word", "Sentence")
-
-table_data$Sentence <- cell_spec(
-  table_data$Sentence,
-  font = "Consolas"
-)
-
-kable(table_data, format = "latex", escape = FALSE, booktabs = TRUE) %>%
-  column_spec(3, 
-              extra_css = "font-family: Consolas, 'Courier New', monospace;")%>%
-  row_spec(0, align = "center")
-
-```
+![](Figure1.png)
 *Note*: The two target words are underlined for illustration purposes, but they appeared normally in the text.
 
 \
@@ -248,31 +238,122 @@ length_test_w2<- t.test(t1_w2_ls$word_length, t2_w2_ll$word_length)
 
 ```
 
-The short and long word conditions were matched on lexical frequency (Word 1: *t*(`r round(freq_test_w1$parameter,2)`)= `r round(freq_test_w1$statistic,2)`, *p*= `r round(freq_test_w1$p.value,2)`; Word 2: *t*(`r round(freq_test_w2$parameter,2)`)= `r round(freq_test_w2$statistic,2)`, *p*= `r round(freq_test_w2$p.value,2)`) and close-form predictability (Word 1: *t*(`r round(pred_test_w1$parameter,2)`)= `r round(pred_test_w1$statistic,2)`, *p*= `r round(pred_test_w1$p.value,2)`; Word 2: *t*(`r round(pred_test_w2$parameter,2)`)= `r round(pred_test_w2$statistic,2)`, *p*= `r round(pred_test_w2$p.value,2)`), but otherwise differed based on their word length ().
+The short and long word conditions were matched on lexical frequency (Word 1: *t*(`r round(freq_test_w1$parameter,2)`)= `r round(freq_test_w1$statistic,2)`, *p*= `r round(freq_test_w1$p.value,2)`; Word 2: *t*(`r round(freq_test_w2$parameter,2)`)= `r round(freq_test_w2$statistic,2)`, *p*= `r round(freq_test_w2$p.value,2)`) and close-form predictability (Word 1: *t*(`r round(pred_test_w1$parameter,2)`)= `r round(pred_test_w1$statistic,2)`, *p*= `r round(pred_test_w1$p.value,2)`; Word 2: *t*(`r round(pred_test_w2$parameter,2)`)= `r round(pred_test_w2$statistic,2)`, *p*= `r round(pred_test_w2$p.value,2)`), but otherwise differed based on their word length (Word 1: t(`r round(length_test_w1$parameter,2)`)= `r round(length_test_w1$statistic,2)`, p< 0.001; Word 2: t(`r round(length_test_w2$parameter,2)`)= `r round(length_test_w2$statistic,2)`, p< 0.001). The words were selected to fit the sentence contex equally well. The continuation of the sentence following the two target words was edited lightly in each condition to ensure that the length of the second line of text was equall across all conditions. This ensured that return-sweeps would not be influenced by the overall length of the second line of text (which would otherwise correlate with the length of the first two words). 
+
+The average length of the first line of text was `r round(mean(corpus$line1_char),2)` characters (SD= `r round(sd(corpus$line1_char),2)`) and the length of the second line was `r round(mean(corpus$line2_char),2)` characters (SD= `r round(sd(corpus$line2_char),2)`). The assignment of conditions to sentences was counterbalanced across participants with a full Latin square design. The presentation of sentences in the experiments was pseudo-randomised. Half of the sentences were followed by a True/False comprehension question (e.g., "The banquet did not have any desserts. True/False?").
 
 \
 
-Table 2  
-*Descriptive Statistics for the Two Target Words*
+Table 1  
+\textit{Descriptive Statistics for the Two Target Words in the Short and Long Conditions}
 
-**First target word**
+\begin{table}[ht]
+\begin{center}
+\textbf{First target word}
+\end{center}
+\begin{tabular}{p{4cm}cccccc}
+\hline
+ & \multicolumn{3}{c}{Short word} & \multicolumn{3}{c}{Long word} \\
+Variable & Mean & SD & Range & Mean & SD & Range \\
+\hline
+Word length (letters) &
+`r descr_length %>% filter(target_word== 'First' & length== 'short') %>% pull(mean) %>% round(2)` &
+`r descr_length %>% filter(target_word== 'First' & length== 'short') %>% pull(sd) %>% round(2)` &
+`r descr_length %>% filter(target_word== 'First' & length== 'short') %>% pull(min) %>% round(2)` - `r descr_length %>% filter(target_word== 'First' & length== 'short') %>% pull(max) %>% round(2)`
+ &
+`r descr_length %>% filter(target_word== 'First' & length== 'long') %>% pull(mean) %>% round(2)` &
+`r descr_length %>% filter(target_word== 'First' & length== 'long') %>% pull(sd) %>% round(2)` &
+`r descr_length %>% filter(target_word== 'First' & length== 'long') %>% pull(min) %>% round(2)` - `r descr_length %>% filter(target_word== 'First' & length== 'long') %>% pull(max) %>% round(2)` \\
+\hline
+Word frequency (Zipf) &
+`r descr_freq %>% filter(target_word== 'First' & length== 'short') %>% pull(mean) %>% round(2)` &
+`r descr_freq %>% filter(target_word== 'First' & length== 'short') %>% pull(sd) %>% round(2)` &
+`r descr_freq %>% filter(target_word== 'First' & length== 'short') %>% pull(min) %>% round(2)` - `r descr_freq %>% filter(target_word== 'First' & length== 'short') %>% pull(max) %>% round(2)`
+ &
+`r descr_freq %>% filter(target_word== 'First' & length== 'long') %>% pull(mean) %>% round(2)` &
+`r descr_freq %>% filter(target_word== 'First' & length== 'long') %>% pull(sd) %>% round(2)` &
+`r descr_freq %>% filter(target_word== 'First' & length== 'long') %>% pull(min) %>% round(2)` - `r descr_freq %>% filter(target_word== 'First' & length== 'long') %>% pull(max) %>% round(2)`
+ \\
+\hline
+Word predictability &
+`r descr_pred %>% filter(target_word== 'First' & length== 'short') %>% pull(mean) %>% round(2)` &
+`r descr_pred %>% filter(target_word== 'First' & length== 'short') %>% pull(sd) %>% round(2)` &
+`r descr_pred %>% filter(target_word== 'First' & length== 'short') %>% pull(min) %>% round(2)` - `r descr_pred %>% filter(target_word== 'First' & length== 'short') %>% pull(max) %>% round(2)`
+ &
+`r descr_pred %>% filter(target_word== 'First' & length== 'long') %>% pull(mean) %>% round(2)` &
+`r descr_pred %>% filter(target_word== 'First' & length== 'long') %>% pull(sd) %>% round(2)` &
+`r descr_pred %>% filter(target_word== 'First' & length== 'long') %>% pull(min) %>% round(2)` - `r descr_pred %>% filter(target_word== 'First' & length== 'long') %>% pull(max) %>% round(2)`  \\
+\hline
+\end{tabular}
+\end{table}
 
-| Variable | Short (Mean) | Short (SD) | Short (Min) | Short (Max) | Long (Mean) | Long (SD) | Long (Min) | Long (Max) |
-|:---------:|:------------:|:----------:|:-----------:|:-----------:|:-----------:|:---------:|:----------:|:----------:|
-| Word length (letters) | `r descr_length %>% filter(target_word== 'First' &length== 'short') %>% pull(mean)%>% round(2)` | `r descr_length %>% filter(target_word== 'First' &length== 'short') %>% pull(sd)%>% round(2)` | `r descr_length %>% filter(target_word== 'First' &length== 'short') %>% pull(min)%>% round(2)` | `r descr_length %>% filter(target_word== 'First' &length== 'short') %>% pull(max)%>% round(2)` | `r descr_length %>% filter(target_word== 'First' &length== 'long') %>% pull(mean)%>% round(2)` | `r descr_length %>% filter(target_word== 'First' &length== 'long') %>% pull(sd)%>% round(2)` | `r descr_length %>% filter(target_word== 'First' &length== 'long') %>% pull(min)%>% round(2)` | `r descr_length %>% filter(target_word== 'First' &length== 'long') %>% pull(max)%>% round(2)` |
-| Word frequency (Zipf) | `r descr_freq %>% filter(target_word== 'First' &length== 'short') %>% pull(mean)%>% round(2)` | `r descr_freq %>% filter(target_word== 'First' &length== 'short') %>% pull(sd)%>% round(2)`  | `r descr_freq %>% filter(target_word== 'First' &length== 'short') %>% pull(min)%>% round(2)`  | `r descr_freq %>% filter(target_word== 'First' &length== 'short') %>% pull(max)%>% round(2)`  | `r descr_freq %>% filter(target_word== 'First' &length== 'long') %>% pull(mean)%>% round(2)` | `r descr_freq %>% filter(target_word== 'First' &length== 'long') %>% pull(sd)%>% round(2)` | `r descr_freq %>% filter(target_word== 'First' &length== 'long') %>% pull(min)%>% round(2)` | `r descr_freq %>% filter(target_word== 'First' &length== 'long') %>% pull(max)%>% round(2)` |
-| Word predictability | `r descr_pred %>% filter(target_word== 'First' &length== 'short') %>% pull(mean)%>% round(2)` | `r descr_pred %>% filter(target_word== 'First' &length== 'short') %>% pull(sd)%>% round(2)`  | `r descr_pred %>% filter(target_word== 'First' &length== 'short') %>% pull(min)%>% round(2)`  | `r descr_pred %>% filter(target_word== 'First' &length== 'short') %>% pull(max)%>% round(2)`  | `r descr_pred %>% filter(target_word== 'First' &length== 'long') %>% pull(mean)%>% round(2)` | `r descr_pred %>% filter(target_word== 'First' &length== 'long') %>% pull(sd)%>% round(2)` | `r descr_pred %>% filter(target_word== 'First' &length== 'long') %>% pull(min)%>% round(2)` | `r descr_pred %>% filter(target_word== 'First' &length== 'long') %>% pull(max)%>% round(2)` |
 
 
-**Second target word**
+\begin{table}[ht]
+\begin{center}
+\textbf{Second target word}
+\end{center}
+\begin{tabular}{p{4cm}cccccc}
+\hline
+ & \multicolumn{3}{c}{Short word} & \multicolumn{3}{c}{Long word} \\
+Variable & Mean & SD & Range & Mean & SD & Range \\
+\hline
+Word length (letters) &
+`r descr_length %>% filter(target_word== 'Second' & length== 'short') %>% pull(mean) %>% round(2)` &
+`r descr_length %>% filter(target_word== 'Second' & length== 'short') %>% pull(sd) %>% round(2)` &
+`r descr_length %>% filter(target_word== 'Second' & length== 'short') %>% pull(min) %>% round(2)` - `r descr_length %>% filter(target_word== 'Second' & length== 'short') %>% pull(max) %>% round(2)`
+ &
+`r descr_length %>% filter(target_word== 'Second' & length== 'long') %>% pull(mean) %>% round(2)` &
+`r descr_length %>% filter(target_word== 'Second' & length== 'long') %>% pull(sd) %>% round(2)` &
+`r descr_length %>% filter(target_word== 'Second' & length== 'long') %>% pull(min) %>% round(2)` - `r descr_length %>% filter(target_word== 'Second' & length== 'long') %>% pull(max) %>% round(2)` \\
+\hline
+Word frequency (Zipf) &
+`r descr_freq %>% filter(target_word== 'Second' & length== 'short') %>% pull(mean) %>% round(2)` &
+`r descr_freq %>% filter(target_word== 'Second' & length== 'short') %>% pull(sd) %>% round(2)` &
+`r descr_freq %>% filter(target_word== 'Second' & length== 'short') %>% pull(min) %>% round(2)` - `r descr_freq %>% filter(target_word== 'Second' & length== 'short') %>% pull(max) %>% round(2)`
+ &
+`r descr_freq %>% filter(target_word== 'Second' & length== 'long') %>% pull(mean) %>% round(2)` &
+`r descr_freq %>% filter(target_word== 'Second' & length== 'long') %>% pull(sd) %>% round(2)` &
+`r descr_freq %>% filter(target_word== 'Second' & length== 'long') %>% pull(min) %>% round(2)` - `r descr_freq %>% filter(target_word== 'Second' & length== 'long') %>% pull(max) %>% round(2)`
+ \\
+\hline
+Word predictability &
+`r descr_pred %>% filter(target_word== 'Second' & length== 'short') %>% pull(mean) %>% round(2)` &
+`r descr_pred %>% filter(target_word== 'Second' & length== 'short') %>% pull(sd) %>% round(2)` &
+`r descr_pred %>% filter(target_word== 'Second' & length== 'short') %>% pull(min) %>% round(2)` - `r descr_pred %>% filter(target_word== 'Second' & length== 'short') %>% pull(max) %>% round(2)`
+ &
+`r descr_pred %>% filter(target_word== 'Second' & length== 'long') %>% pull(mean) %>% round(2)` &
+`r descr_pred %>% filter(target_word== 'Second' & length== 'long') %>% pull(sd) %>% round(2)` &
+`r descr_pred %>% filter(target_word== 'Second' & length== 'long') %>% pull(min) %>% round(2)` - `r descr_pred %>% filter(target_word== 'Second' & length== 'long') %>% pull(max) %>% round(2)`  \\
+\hline
+\end{tabular}
+\end{table}
 
-| Variable | Short (Mean) | Short (SD) | Short (Min) | Short (Max) | Long (Mean) | Long (SD) | Long (Min) | Long (Max) |
-|:---------:|:------------:|:----------:|:-----------:|:-----------:|:-----------:|:---------:|:----------:|:----------:|
-| Word length (letters) | `r descr_length %>% filter(target_word== 'Second' &length== 'short') %>% pull(mean)%>% round(2)` | `r descr_length %>% filter(target_word== 'Second' &length== 'short') %>% pull(sd)%>% round(2)` | `r descr_length %>% filter(target_word== 'Second' &length== 'short') %>% pull(min)%>% round(2)` | `r descr_length %>% filter(target_word== 'Second' &length== 'short') %>% pull(max)%>% round(2)` | `r descr_length %>% filter(target_word== 'Second' &length== 'long') %>% pull(mean)%>% round(2)` | `r descr_length %>% filter(target_word== 'Second' &length== 'long') %>% pull(sd)%>% round(2)` | `r descr_length %>% filter(target_word== 'Second' &length== 'long') %>% pull(min)%>% round(2)` | `r descr_length %>% filter(target_word== 'Second' &length== 'long') %>% pull(max)%>% round(2)` |
-| Word frequency (Zipf) | `r descr_freq %>% filter(target_word== 'Second' &length== 'short') %>% pull(mean)%>% round(2)` | `r descr_freq %>% filter(target_word== 'Second' &length== 'short') %>% pull(sd)%>% round(2)`  | `r descr_freq %>% filter(target_word== 'Second' &length== 'short') %>% pull(min)%>% round(2)`  | `r descr_freq %>% filter(target_word== 'Second' &length== 'short') %>% pull(max)%>% round(2)`  | `r descr_freq %>% filter(target_word== 'Second' &length== 'long') %>% pull(mean)%>% round(2)` | `r descr_freq %>% filter(target_word== 'Second' &length== 'long') %>% pull(sd)%>% round(2)` | `r descr_freq %>% filter(target_word== 'Second' &length== 'long') %>% pull(min)%>% round(2)` | `r descr_freq %>% filter(target_word== 'Second' &length== 'long') %>% pull(max)%>% round(2)` |
-| Word predictability | `r descr_pred %>% filter(target_word== 'Second' &length== 'short') %>% pull(mean)%>% round(2)` | `r descr_pred %>% filter(target_word== 'Second' &length== 'short') %>% pull(sd)%>% round(2)`  | `r descr_pred %>% filter(target_word== 'Second' &length== 'short') %>% pull(min)%>% round(2)`  | `r descr_pred %>% filter(target_word== 'Second' &length== 'short') %>% pull(max)%>% round(2)`  | `r descr_pred %>% filter(target_word== 'Second' &length== 'long') %>% pull(mean)%>% round(2)` | `r descr_pred %>% filter(target_word== 'Second' &length== 'long') %>% pull(sd)%>% round(2)` | `r descr_pred %>% filter(target_word== 'Second' &length== 'long') %>% pull(min)%>% round(2)` | `r descr_pred %>% filter(target_word== 'Second' &length== 'long') %>% pull(max)%>% round(2)` |
 
-\
+## Apparatus
+
+Participants' eye-movements were recorded with an Eyelink 1000+ (SR Research, Ontario, Canada) at 1000 Hz sampling rate. Viewing was binocular, but only the right eye was recorded. The average spatial accuracy of the system was 0.25-0.5$^\circ$ on average. Testing was done in a small, windowless room, illumunated by an overhead fluorescent lamp. Participants' head was stabilised using a forhead-and-chin rest. The eye-tracker was calibrated and validated using a 9-point calibration grid. The average calibration accuracy was kept at < 0.5$^\circ$.
+
+The visual stimuli were presented on a 24-inch LCD Monitor (resolution: 1920 x 1080 pixels; refresh rate: 165Hz; physical screen size: 53 cm x 30 cm). The eye-to-screen distance was 82 cm. At this distance, each pixel subtended ~0.0187$^\circ$ horizontally. The text was formatted in a Consolas monospaced font, which appeared as black text over a white background. The width of each letter was 18 px (0.337$^\circ$). The text was double-spaced and aligned to the left. The first letter in the text was offset by 300 pixels horizontally and 500 pixels vertically. The experiment was programmed in Matlab R2022b [@MathWorks2022], using the Psychtoolbox v.3.0.19 [@Brainard1997;@Pelli1997] and Eyelink libraries [@Cornelissen2002], and was run on a Windows 11 PC.
+
+## Procedure
+
+Participants were calibrated on the eye-tracker after providing informed written consent. The experiment started with 6 practice trials, after which the experimental items were presented. Calibration accuracy was monitored with a drift check presented before each trial and participants were recalibrated whenever necessary. Each trial started with the presentation of a black gaze box (50x50 px) centred at the location of the first letter in the text. Once a stable fixation was detected inside the gaze box, the sentence was presented on the screen. Participants read the sentences at their own pace and clicked the left button of the mouse to terminate the trial. After half of the sentences, a True/False comprehension question was presented. Participants were given 2 breaks at equally spaced intervals. The whole experiment took about 30 minutes to complete.
+
+## Data analysis
+
+The study analysed the following dependent variables: 1) *return-sweep landing position* on the second line of text, measured in characters from the line margin; and 2) *landing position of corrective (leftward) saccades* that occur following the return-sweep saccade, also measured in characters from the left margin. Return-sweep launch site position (in characters from the end of the previous line of text) was added as a covariate in the models.
+
+The data was analysed with Bayesian (Generalised) Linear Mixed Effect Models with the brms R package [@Burkner2017; @Burkner2018]. Posterior sampling was done with 10 Hamiltonian Monte Carlo chains, with 6000 iterations for each chain (the first 1000 iterations were discarded as burn-in). Bayes factors (BF~10~) comparing the alternative to the null hypothesis were calculated for each regression slope via the Savage-Dickey density ratio method [@Dickey1970;@Morey2011]. The prior for the intercept was ~Normal(5, 5), which roughly covers to the expected range of landing positions for return-sweeps and corrective saccades. The prior for the regression slopes was ~Normal(0, 2), which is weakly informative based on the plausible range of differences between short and long words in terms of number of characters.
+
+Random intercepts were added for both participants and items [@Baayen2008]. Additionally, random slopes for Word 1 length and Word 2 length were added for both participants and items [@Barr2013]. Sum contrast coding was used for the effect of Word 1 and Word 2 length (long word: 1; short word: -1). Launch site was centred at 0 and added as a covariate to the models. BFs~10~ >3 were taken as evidence for the presence of an effect, while BFs~10~< 1/3 were taken as evidence against the presence of an effect.
+
+\begin{center}
+\section*{Results}
+\end{center}
+
+## Acknowledgements
+We thank Tom Hocking, Alexandra Bibby, Aliza Hussain, Nazrin Nessa, Leyi Yao, Ruixin Zhao, and Vivien Albrecht for their help with developing and norming the sentence stimuli used in this study.  
 
 
 # References

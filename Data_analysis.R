@@ -17,7 +17,9 @@ RS$W2len<- as.factor(RS$W2len)
 
 contrasts(RS$W1len)<- contr.sum(2)
 contrasts(RS$W2len)<-  contr.sum(2)
-
+RS<- RS %>% mutate(launchSite_c= scale(launchSite, center = T,
+                                     scale = F )%>% as.numeric())
+  
 
 
 summary(m1<-lmer(landStart ~ W1len*W2len +(W1len+W2len||sub)+(0+W1len+W2len||item)+launchSite,
@@ -35,7 +37,7 @@ library(brms)
 
 if(!file.exists('Models/bm1.Rda')){
   
-  bm1<- brm(formula = landStart ~ W1len*W2len + launchSite+(W1len+W2len|sub) + (1|item), data = RS, # (W1len+W2len|sub) + (W1len+W2len|item), data = RS,
+  bm1<- brm(formula = landStart ~ W1len*W2len + launchSite_c+(W1len+W2len|sub) + (W1len+W2len|item), data = RS, # (W1len+W2len|sub) + (W1len+W2len|item), data = RS,
             warmup = 1000, iter = 6000, chains = 10,  
             sample_prior = TRUE, seed= 1234, 
             prior =  c(set_prior('normal(0, 2)', class = 'b'),
@@ -118,7 +120,7 @@ Posterior1<-bm1 %>%
 
 if(!file.exists('Models/bm2.Rda')){
   
-  bm2<- brm(formula = corr_landStart ~ W1len*W2len + launchSite+ (W1len+W2len|sub) + (W1len+W2len|item), data = RS,
+  bm2<- brm(formula = corr_landStart ~ W1len*W2len + launchSite_c+ (W1len+W2len|sub) + (W1len+W2len|item), data = RS,
             warmup = 1000, iter = 6000, chains = 10,  
             sample_prior = TRUE, seed= 1234, 
             prior =  c(set_prior('normal(0, 2)', class = 'b', coef= 'W1lenshort'),
