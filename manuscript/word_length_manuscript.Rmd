@@ -2,8 +2,8 @@
 title: >
   Do readers use word length information to guide their eyes to a new line of text?
 author:
-  - Rachel Lee, Sumaya Musse, Al-Haitham Miah, Hainuo Wang
-  - Adam Parker, Martin Vasilev
+  - Rachel Lee, Sumaya Musse, Al-Haitham Miah, Hainuo Wang,
+  - Adam J. Parker, Martin R. Vasilev*
 
 
 bibliography: references.bib
@@ -18,6 +18,12 @@ header-includes:
   - \setmonofont{Consolas}
   - \usepackage{setspace}
   - \doublespacing
+  - \usepackage{fancyhdr}
+  - \pagestyle{fancy}
+  - \fancyhf{}
+  - \fancyhead[R]{\thepage}
+  - \renewcommand{\headrulewidth}{0pt}
+  - \AtBeginDocument{\thispagestyle{fancy}}
 csl: apa.csl
 fontsize: 12pt
 geometry: margin=1in
@@ -58,13 +64,74 @@ dir= "C:/Users/Martin/Documents/R/word_length"
 
 
 
-```{r, include=FALSE}
+```{r packages, include=FALSE}
 # Load packages:
 library(tidyverse)
 library(readxl)
 library(knitr)
-#library(kableExtra)
+library(kableExtra)
 ```
+
+
+\begin{center}
+Department of Experimental Psychology, University College London, UK
+\end{center}
+
+
+
+*Corresponding author: \
+Martin R. Vasilev (m.vasilev@ucl.ac.uk)\
+Department of Experimental Psychology\
+26 Bedford Way,\
+London, WC1H 0AP\
+United Kingdom\
+
+ORCID:\
+Adam J. Parker: https://orcid.org/0000-0002-1367-2282 \
+Martin R. Vasilev: https://orcid.org/0000-0003-1944-8828 \
+
+\clearpage
+
+\begin{center}
+\section*{Abstract}
+\end{center}
+
+When we reach the end of one line of text, our eyes need to make a long eye-movement to the start of the new line of text (known as a “return-sweep”). These return-sweep saccades are prone to error due to the large distance that the eyes have to travel. Additionally, because the start of the next line is far into readers’ periphery, there is a significant loss in visual acuity. As such, it is not clear what visual information readers use to make these eye-movements. In this study, we systematically manipulated the length of the first two words on the new line in a 2 (first word: short vs long) x 2 (second word: short vs long) design to test if word length information is used in return-sweep planning. If this is the case, then landing positions should shift towards the longer word. The results showed that the length of the first two words had little influence on landing positions, suggesting that readers do not make full use of word length information. These findings further suggest that readers may use different saccade targeting strategies to plan returns-sweeps compared to the shorter saccades that occur within a single line of text.
+
+*Keywords*: Reading, Eye-movements, Word length, Saccade planning, Return-sweeps
+
+
+\clearpage
+
+
+When readers reach the end of one line of text, their eyes need to make a long eye-movement to the start of the next line of text (known as a “return-sweep”). While these eye-movements were described more than a century ago [@Huey1900], surprisingly little is known about how they are programmed. In particular, return-sweep saccades are prone to error due to the large distance that the eyes have to travel [@Hofmeister1999; @Vasilev2019d]. Additionally, because the start of the next line falls in peripheral vision where visual acuity is limited, it is not well understood what visual features readers use to programme these saccades. Recent evidence suggests that the planning of return-sweeps may be distinct from that of shorter saccades that occur within the same line of text [@Slattery2019a]. Therefore, it is important to understand what oclumotor principles guide these long-range saccades. In the present study, we sought to find out if return-sweep saccades are influenced by the length of the first two words on the next line- which may serve as important markers for saccadic targeting.
+
+
+## Present study
+
+In this study, we systematically manipulated the length of the first two words on the new line in a 2 (first word: short vs long) x 2 (second word: short vs long) design, while controlling for their lexical frequency and predictability. If word length affects the location of where return-sweeps land, we would expect that landing positions will shift towards the right.
+
+## Hypotheses
+
+There are a few possible ways in which the dependent variables may be affected. Due to the lack of evidence, we consider all hypotheses plausible and do not commit to a specific one. Note that some hypotheses are mutually exclusive.
+
+*Landing positions*:
+
+**H1**: If word length information on the next line is used for return-sweep planning, landing positions should shift to the right with longer compared to shorter first and second words on the new line (i.e., a main effect of word length). This would be in line with "centre of gravity" effects [@Findlay1982; @Findlay1997; @Vitu1991; @Vitu2008], where bigger objects may attract the eyes towards themselves, with nothing to the left of the text margin to counter them (blank space). 
+
+**H2**: If word length information is used, but only the first word on the next line matters, there should be a word length effect only on the first, but not the second word. This would be because longer first words would lead to return-sweeps landing further to the right of the margin than short words, but the second word's length would not show such an effect (i.e., no difference between short and long words). This may be predicted by a "strong" version of the optimal viewing position (OVP) account of saccade targeting [@McConkie1988], where readers aim for the centre of the next word. The longer the first word is, the further the OVP will shift to the right, so landing positions should also move accordingly.
+
+**H3**: Left margin hypothesis [@Vasilev2019d]- If readers aim to land at the same location (a few characters away from the left margin), regardless of word information, there should be no effect of either Word 1 length or Word 2 length on landing positions.
+
+*Corrective saccades landing positions*:
+
+Corrective saccades occur whenever the return-sweep saccade is followed by another leftward saccade [@Hofmeister1998]. Under the assumption that these leftwards saccades "correct" the initial landing position to be closer to the intended saccade target, this variable may reveal interesting information about what readers were originally targeting. However, this variable may also be influenced by both information obtained before the return-sweep, and retinal feedback from the new line after the return-sweep [@Tian2013]. Therefore, whereas the source of the effect for this variable may be more difficult to ascertain, any presence of word length effects would suggest that readers are guided by the length of the first two words to find the optimal location to start parsing the words on the new line.
+
+**H4**: If readers use word length information to correct their initial landing position, corrective saccades should land closer to the left margin with shorter compared to longer words.
+
+**H5**: The effect in H4 may be more pronounced for the first word on the new line compared to the second one. This can again be explained by an OVP effect where readers aim to get closer to the OVP of the first word with their corrective saccade. 
+
+**H6**: If readers aim for a location a few characters away from the left margin, there should be no effect of word length on corrective saccade landing positions for the first or second word.
 
 \begin{center}
 \section*{Method}
@@ -244,10 +311,8 @@ The average length of the first line of text was `r round(mean(corpus$line1_char
 
 \
 
-Table 1  
-\textit{Descriptive Statistics for the Two Target Words in the Short and Long Conditions}
-
 \begin{table}[ht]
+\caption{\textit{Descriptive statistics for the two target words in the short and long conditions}}
 \begin{center}
 \textbf{First target word}
 \end{center}
@@ -352,8 +417,77 @@ Random intercepts were added for both participants and items [@Baayen2008]. Addi
 \section*{Results}
 \end{center}
 
+```{r comprehension, echo=FALSE, include=FALSE}
+
+q <- read.csv("~/R/word_length/data/Quest.csv")
+
+avg_acc<- q %>% 
+  group_by(sub)%>%
+  summarise(M= round(mean(accuracy)*100,2), 
+            sd= round(sd(accuracy)*100, 2))
+
+```
+
+```{r pre_processing, echo=FALSE, include=FALSE}
+preproc<- readLines(paste(dir, '/preproc/Preproc_summary.txt', sep= ''))
+```
+
+
+Participants' average comprehension accuracy was `r round(mean(avg_acc$M),2)` % (*SD*= `r round(sd(avg_acc$M),2)` %; range: `r round(min(avg_acc$M),2)` - `r round(max(avg_acc$M),2)`%). Prior to analysis, the data was processed manually with EyeDoctor [@Stracuzzi2009] to align the vertical position of fixations. During pre-processing, `r as.numeric(regmatches(preproc[1], regexpr("[0-9]+\\.?[0-9]*", preproc[1])))` % of trials were removed due to data loss, `r as.numeric(regmatches(preproc[2], regexpr("[0-9]+\\.?[0-9]*", preproc[2])))` % due to a lack of a return-sweep, `r as.numeric(regmatches(preproc[3], regexpr("[0-9]+\\.?[0-9]*", preproc[3])))` % due to blinks on or around the return sweep, `r as.numeric(regmatches(preproc[4], regexpr("[0-9]+\\.?[0-9]*", preproc[4])))` % due to fixations < 80s or >1000 ms. This left `r as.numeric(regmatches(preproc[5], regexpr("[0-9]+\\.?[0-9]*", preproc[5])))` % of the data for analysis.
+
+
+```{r descriptives, echo=FALSE, include=FALSE}
+
+RS <- read.csv("~/R/word_length/data/Return_sweep.csv")
+
+RS<- RS %>% pivot_longer(cols = W1len:W2len, names_to = 'Word', values_to = "Word_length")
+
+RS$Word[which(RS$Word=="W1len")]<- "Word 1"
+RS$Word[which(RS$Word=="W2len")]<- "Word 2"
+
+
+RS_descr<- RS %>% 
+  group_by(Word, Word_length)%>%
+  summarise(Mean_LP= mean(landStart),
+            SD_LP= sd(landStart),
+            Mean_CS= mean(corr_landStart, na.rm=T),
+            SD_CS= sd(corr_landStart, na.rm=T))%>%mutate(
+    LP = sprintf("%.2f (%.2f)", Mean_LP, SD_LP),
+    CS = sprintf("%.2f (%.2f)", Mean_CS, SD_CS)
+  ) %>%
+  select(Word, Word_length, LP, CS)
+
+colnames(RS_descr)<- c("Word", "Length", "Return-sweep landing position", "Corrective saccade landing position")
+
+```
+
+
+```{r, echo=FALSE}
+
+RS_descr %>%
+  ungroup() %>%
+  rename(
+    `Word length` = Length,
+    `Return-sweep landing position (Mean (SD))` =
+      `Return-sweep landing position`,
+    `Corrective saccade landing position (Mean (SD))` =
+      `Corrective saccade landing position`
+  ) %>%
+  kable(
+    format = "latex",
+    booktabs = TRUE,
+    caption = "Descriptive statistics for return-sweep and corrective saccade landing positions",
+    align = "llcc"
+  ) %>%
+  column_spec(3, width = "5cm") %>%
+  column_spec(4, width = "5cm")
+
+```
+
+
 ## Acknowledgements
 We thank Tom Hocking, Alexandra Bibby, Aliza Hussain, Nazrin Nessa, Leyi Yao, Ruixin Zhao, and Vivien Albrecht for their help with developing and norming the sentence stimuli used in this study.  
 
+\clearpage
 
 # References
