@@ -24,6 +24,7 @@ header-includes:
   - \fancyhead[R]{\thepage}
   - \renewcommand{\headrulewidth}{0pt}
   - \AtBeginDocument{\thispagestyle{fancy}}
+
 csl: apa.csl
 fontsize: 12pt
 geometry: margin=1in
@@ -69,7 +70,8 @@ library(tidyverse)
 library(readxl)
 library(knitr)
 library(kableExtra)
-
+library(brms)
+library(sjPlot)
 ```
 
 
@@ -105,10 +107,12 @@ When we reach the end of one line of text, our eyes need to make a long eye-move
 \clearpage
 
 
-When readers reach the end of one line of text, their eyes need to make a long eye-movement to the start of the next line of text (known as a “return-sweep”). While these eye-movements were described more than a century ago [@Huey1900], surprisingly little is known about how they are programmed. In particular, return-sweep saccades are prone to error due to the large distance that the eyes have to travel [@Hofmeister1999; @Vasilev2019d]. Additionally, because the start of the next line falls in peripheral vision where visual acuity is limited, it is not well understood what visual features readers use to programme these saccades. Recent evidence suggests that the planning of return-sweeps may be distinct from that of shorter saccades that occur within the same line of text [@Slattery2019a]. Therefore, it is important to understand what oclumotor principles guide these long-range saccades. In the present study, we sought to find out if return-sweep saccades are influenced by the length of the first two words on the next line, which may serve as important visual cues for saccade targeting.
+When readers reach the end of one line of text, their eyes need to make a long eye-movement to the start of the next line of text (known as a “return-sweep”). While these eye-movements were described more than a century ago [@Huey1900], surprisingly little is known about how they are programmed. In particular, return-sweep saccades are prone to error due to the large distance that the eyes have to travel [@Hofmeister1999; @Vasilev2019d]. Additionally, because the start of the next line falls in peripheral vision where visual acuity is limited, it is not well understood what visual features, if any, readers use to programme these saccades. Recent evidence suggests that the planning of return-sweeps may be distinct from that of shorter saccades that occur within the same line of text [@Slattery2019a]. Therefore, it is important to understand what oclumotor principles guide these long-range saccades. In the present study, we sought to find out if return-sweep saccades are influenced by the length of the first two words on the next line, which may serve as important visual cues for where to land on the next line.
 
-## Saccade targetting during reading
-Most saccades during reading occur within the same line of text (these are known as *intra-line* saccades). Intra-line saccades are typically 7-9 letters long [@Rayner2009] and allow readers to move the point of gaze from one word location to the next. Many models of reading assume that saccade targetting is word-based, with readers aiming for the centre of words (known as the *optimal viewing position* [OVP]). The OVP is the location within a word that maximises word recognition processes. Evidence from single word recognition studies has shown that fixating at or near the word's centre leads to faster word recognition times and fewer refixations. 
+## Saccadic targetting during reading
+Saccades allow readers to move their point of gaze from one word location to the next. Most reading saccades are short (7-9 letters on average [@Rayner2009]) and occur within the same line of text. The properties of such *intra-line* saccades are relatively well documented (e.g. CITATIONS), and theoretical accounts have been put forward to explain them. For example, in their classical paper, McConkie et al.  [-@McConkie1988], 
+
+Many models of reading assume that saccade targeting is word-based, with readers aiming for the centre of words (known as the *optimal viewing position* [OVP]). The OVP is the location within a word that maximises word recognition processes. Evidence from single word recognition studies has shown that fixating at or near the word's centre leads to faster word recognition times and fewer refixations. 
 
 
 ## Return-sweep saccades
@@ -445,6 +449,9 @@ preproc<- readLines(paste(dir, '/preproc/Preproc_summary.txt', sep= ''))
 
 Participants' average comprehension accuracy was `r round(mean(avg_acc$M),2)` % (*SD*= `r round(sd(avg_acc$M),2)` %; range: `r round(min(avg_acc$M),2)` - `r round(max(avg_acc$M),2)`%). Prior to analysis, the data was processed manually with EyeDoctor [@Stracuzzi2009] to align the vertical position of fixations. During pre-processing, `r as.numeric(regmatches(preproc[1], regexpr("[0-9]+\\.?[0-9]*", preproc[1])))` % of trials were removed due to data loss, `r as.numeric(regmatches(preproc[2], regexpr("[0-9]+\\.?[0-9]*", preproc[2])))` % due to a lack of a return-sweep, `r as.numeric(regmatches(preproc[3], regexpr("[0-9]+\\.?[0-9]*", preproc[3])))` % due to blinks on or around the return sweep, `r as.numeric(regmatches(preproc[4], regexpr("[0-9]+\\.?[0-9]*", preproc[4])))` % due to fixations < 80s or >1000 ms. This left `r as.numeric(regmatches(preproc[5], regexpr("[0-9]+\\.?[0-9]*", preproc[5])))` % of the data for analysis.
 
+## Confirmatory analyses
+
+Descriptive statistics are shown in Table 2 and the results are visualised in Figure 2. The LMM results are shown in Table 3.
 
 ```{r descriptives, echo=FALSE, include=FALSE}
 
@@ -486,7 +493,7 @@ RS_descr %>%
   kable(
     format = "latex",
     booktabs = TRUE,
-    caption = "Descriptive statistics for return-sweep and corrective saccade landing positions",
+    caption = "\\textit{Descriptive statistics for return-sweep and corrective saccade landing positions}",
     align = "llcc"
   ) %>%
   column_spec(3, width = "5cm") %>%
@@ -495,45 +502,70 @@ RS_descr %>%
 ```
 
 
-```{r Figure 2, echo=FALSE}
+```{r Figure 2, echo=FALSE, fig.cap= 'Mean landing positions for return-sweeps and corrective saccades. Error bars show 1 SE.', message=FALSE, warning=FALSE}
 
-# fun_mean <- function(x, rounding= 2){
-#   return(data.frame(y=mean(x),label= paste("M= ", round(mean(x,na.rm=T), 2), sep= '')))}
+fun_mean <- function(x, rounding= 2){
+  return(data.frame(y=mean(x),label= paste("M= ", round(mean(x,na.rm=T), 2), sep= '')))}
+
+# aggregate data by subjects and conditions:
+
+RS2<- RS%>%
+  mutate(`Word length`= Word_length)%>%
+ # filter(corr_landStart<50)%>%
+  select(-c(undersweep_prob, prev_fix_dur))%>%
+  pivot_longer(cols=landStart: corr_landStart, names_to = "Measure", values_to = 'Landing_position')%>%
+  mutate(Measure= ifelse(Measure== 'landStart',
+                         'Return-sweep',
+                         'Corrective saccade'))%>%
+   group_by(Word, `Word length`, Measure) %>%
+  summarise(Mean= mean(Landing_position, na.rm=T),
+             SD= sd(Landing_position, na.rm=T),
+             SE= SD/sqrt(length(unique(RS$sub))))%>%
+  mutate(Measure= as.factor(Measure))%>%
+  mutate(Measure= fct_relevel(Measure, 'Return-sweep','Corrective saccade' ))
+
+
+RS2 %>% ggplot(aes(x= Word, y= Mean, colour= `Word length`,
+                   fill= `Word length`, ymin= Mean- SE, ymax= Mean+SE))+
+  geom_bar(stat= 'identity',
+           position = position_dodge(1))+
+  facet_wrap(~Measure)+
+  geom_errorbar(position = position_dodge(1), width= .2,   colour= "black")+
+  theme_bw(16)+
+  labs(x= "Word on the line", y= "Landing position (in char.)")+
+  scale_color_manual(values=pallete1[4:5])+
+  scale_fill_manual(values=pallete1[4:5])+ 
+  theme(legend.position = 'bottom')
+
 # 
-# # aggregate data by subjects and conditions:
 # 
-# RS2<- RS%>% 
-#   select(-c(undersweep_prob, prev_fix_dur))%>%
-#   pivot_longer(cols=landStart: corr_landStart, names_to = "Measure", values_to = 'Landing_position')%>%
-#   mutate(Measure= ifelse(Measure== 'landStart',
-#                          'Return-sweep', 
-#                          'Corrective saccade'))%>%
-#    group_by(sub, Word, Word_length, Measure) %>% 
-#   summarise (Mean= mean(Landing_position, na.rm=T))
-# 
-# 
-# RS2%>% ggplot(aes(x = Word_length, y = Mean, 
-#                       color= Word, fill= Word)) + 
-#   facet_wrap(~Word+Measure, scales= "free_y")+
-#   geom_boxplot(fill=NA)
+# RS2%>%
 #   
+# 
+#   ggplot(aes(x = Word_length, y = Mean,
+#                       color= Word, fill= Word)) +
+#   ylim(-2,20)+
+#   facet_wrap(~Measure+Word, scales= "free_y")+
+#   
+#   #geom_boxplot(fill=NA)+
+# 
 #   # ggdist::stat_halfeye(
-#   #   adjust = .5, 
-#   #   width = .6, 
-#   #   .width = 0, 
-#   #   justification = -.3, 
-#   #   point_colour = NA) + 
+#   #   adjust = .5,
+#   #   width = .6,
+#   #   .width = 0,
+#   #   justification = -.3,
+#   #   point_colour = NA) +
 #   geom_boxplot(
-#     width = .25, 
+#     width = .25,
 #     outlier.shape = NA, fill= NA
 #   ) +
-#   # geom_point(
-#   #   size = 1.7,
-#   #   alpha = .3,
-#   #   position = position_jitter(
-#   #     seed = 1, width = .1
-#   #   )
-#   # ) + 
+#   geom_point(
+#     size = 1.7,
+#     alpha = .3,
+#     position = position_jitter(
+#       seed = 1, width = .1
+#     )
+#   ) +
 #   coord_cartesian(clip = "off")+
 #   scale_color_manual(values=pallete1[1:2])+
 #   scale_fill_manual(values=pallete1[1:2])+
@@ -547,6 +579,87 @@ RS_descr %>%
 #                hjust= 0.75, colour="black", size= 7)
 
 ```
+
+```{r brms, echo=FALSE, message=FALSE, warning=FALSE}
+
+load(paste(dir,"/data/Return_sweep.Rda", sep = ''))
+
+RS$W1len<- as.factor(RS$W1len)
+RS$W2len<- as.factor(RS$W2len)
+
+contrasts(RS$W1len)<- contr.sum(2)
+contrasts(RS$W2len)<-  contr.sum(2)
+
+
+if(!file.exists(paste(dir, '/Models/bm1.Rda', sep=''))){
+  
+bm1<- brm(formula = landStart ~ W1len*W2len + launchSite_c+(W1len+W2len|sub) + (W1len+W2len|item), data = RS, warmup = 1000, iter = 6000, chains = 10, sample_prior = TRUE, seed= 1234, prior =  c(set_prior('normal(0, 2)', class = 'b'), set_prior('normal(5, 5)', class = 'Intercept')))
+
+save(bm1, file = paste(dir, '/Models/bm1.Rda', sep=''))
+  
+}else{
+  
+  load(paste(dir, '/Models/bm1.Rda', sep=''))
+  
+}
+
+## create table summary:
+
+post <- posterior_summary(
+    bm1,
+    pars = "^b_"   # fixed effects only
+)
+
+tab <- as.data.frame(post)
+tab <- tab[, c("Estimate", "Est.Error", "Q2.5", "Q97.5")]
+
+colnames(tab) <- c("b", "SE", "CrI_lower", "CrI_upper")
+tab<-round(tab, 3)
+
+rownames(tab)<- c('Intercept', 'Word 1 length', 'Word 2 length', 'Launch site', 'Word 1 x Word 2 length' )
+
+tab$BF10<-NA
+
+## Bayes factors:
+
+# Note: the Bayes Factor is BH_10, so values >1 indicate evidence for the alternative, and values <1 indicate 
+# evidence in support of the null. Brms reports them the other way around, but I reverse them here because I 
+# Think BF_10 reporting is somewhat more common
+
+# W1 length:
+BF1 = hypothesis(bm1, hypothesis = 'W1len1 = 0', seed= 1234)
+tab$BF10[2]<- round(1/BF1$hypothesis$Evid.Ratio,3)
+
+# W2 length:
+BF2 = hypothesis(bm1, hypothesis = 'W2len1 = 0', seed= 1234)
+tab$BF10[3]<- round(1/BF2$hypothesis$Evid.Ratio,3)
+
+# Interaction:
+BF3 = hypothesis(bm1, hypothesis = 'W1len1:W2len1 = 0', seed= 1234)
+tab$BF10[5]<- round(1/BF3$hypothesis$Evid.Ratio,3)
+
+
+# Launch site:
+BF4 = hypothesis(bm1, hypothesis = 'launchSite = 0', seed= 1234)
+tab$BF10[4]<- round(1/BF4$hypothesis$Evid.Ratio, 3)
+
+```
+
+```{r Table2, echo=FALSE, results='asis', message=FALSE, warning=FALSE}
+
+kable(
+  tab,
+  format = "latex",
+  booktabs = TRUE,
+  align = "c",
+  escape = TRUE,
+  caption = "\\textit{Summary of Bayesian Linear Mixed Effects Model for Return-sweep Landing Positions.}"
+) |>
+  kable_styling(latex_options = c("hold_position"))
+
+```
+
+
 
 
 ## Acknowledgements
