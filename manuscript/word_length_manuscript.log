@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2026.1.8)  8 JAN 2026 11:47
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2026.1.8)  9 JAN 2026 17:07
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1252,7 +1252,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 ]
 LaTeX Font Info:    Font shape `TU/TimesNewRoman(0)/b/n' will be
-(Font)              scaled to size 12.0pt on input line 238.
+(Font)              scaled to size 12.0pt on input line 240.
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1270,7 +1270,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 [5]
 LaTeX Font Info:    Font shape `TU/TimesNewRoman(0)/m/n' will be
-(Font)              scaled to size 8.4pt on input line 332.
+(Font)              scaled to size 8.4pt on input line 334.
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1279,10 +1279,14 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [6]
+Underfull \hbox (badness 10000) in paragraph at lines 339--340
+
+ []
+
 File: Figure1.png Graphic file (type bmp)
 <Figure1.png>
 
-Underfull \hbox (badness 10000) in paragraph at lines 345--346
+Underfull \hbox (badness 10000) in paragraph at lines 350--351
 
  []
 
@@ -1294,7 +1298,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [7]
-Underfull \hbox (badness 10000) in paragraph at lines 369--370
+Underfull \hbox (badness 10000) in paragraph at lines 374--375
 
  []
 
@@ -1327,6 +1331,8 @@ File: word_length_manuscript_files/figure-latex/Figure 2-1.pdf Graphic file (typ
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
+File: word_length_manuscript_files/figure-latex/posterior_plot-1.pdf Graphic file (type pdf)
+<use word_length_manuscript_files/figure-latex/posterior_plot-1.pdf>
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1343,7 +1349,15 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [12]
-Underfull \hbox (badness 2142) in paragraph at lines 611--614
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[13]
+Underfull \hbox (badness 2142) in paragraph at lines 623--626
 []\TU/TimesNewRoman(0)/m/n/12 Brainard, D. H. (1997). The Psychophysics Toolbox. \TU/TimesNewRoman(0)/m/it/12 Spatial Vision\TU/TimesNewRoman(0)/m/n/12 , \TU/TimesNewRoman(0)/m/it/12 10\TU/TimesNewRoman(0)/m/n/12 (4), 433–436.
  []
 
@@ -1354,15 +1368,15 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[13
+[14
 
 ]
-Overfull \hbox (30.25504pt too wide) in paragraph at lines 688--692
+Overfull \hbox (30.25504pt too wide) in paragraph at lines 707--711
 \TU/TimesNewRoman(0)/m/it/12 Quarterly Journal of Experimental Psychology\TU/TimesNewRoman(0)/m/n/12 , \TU/TimesNewRoman(0)/m/it/12 62\TU/TimesNewRoman(0)/m/n/12 (8), 1457–1506. doi:[]10.1080/17470210902816461[] 
  []
 
 
-Underfull \hbox (badness 1888) in paragraph at lines 700--704
+Underfull \hbox (badness 1888) in paragraph at lines 719--723
 \TU/TimesNewRoman(0)/m/n/12 targeting during reading. \TU/TimesNewRoman(0)/m/it/12 Attention, Perception, & Psychophysics\TU/TimesNewRoman(0)/m/n/12 , \TU/TimesNewRoman(0)/m/it/12 81\TU/TimesNewRoman(0)/m/n/12 (5), 1197–1203.
  []
 
@@ -1373,7 +1387,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[14]
+[15]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1381,19 +1395,19 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[15] (./word_length_manuscript.aux)
+[16] (./word_length_manuscript.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-29>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 19007 strings out of 470195
- 349244 string characters out of 5477096
- 909773 words of memory out of 5000000
- 47299 multiletter control sequences out of 15000+600000
+ 19018 strings out of 470195
+ 349850 string characters out of 5477096
+ 909872 words of memory out of 5000000
+ 47309 multiletter control sequences out of 15000+600000
  634416 words of font info for 112 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  90i,12n,116p,365b,443s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on word_length_manuscript.pdf (15 pages).
+Output written on word_length_manuscript.pdf (16 pages).

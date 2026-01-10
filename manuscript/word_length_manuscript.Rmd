@@ -72,6 +72,8 @@ library(knitr)
 library(kableExtra)
 library(brms)
 library(sjPlot)
+library(tidybayes)
+library(ggdist)
 ```
 
 
@@ -107,17 +109,17 @@ When we reach the end of one line of text, our eyes need to make a long eye-move
 \clearpage
 
 
-When readers reach the end of one line of text, their eyes need to make a long eye-movement to the start of the next line of text (known as a “return-sweep”). While these eye-movements were described more than a century ago [@Huey1900], surprisingly little is known about how they are programmed. In particular, return-sweep saccades are prone to error due to the large distance that the eyes have to travel [@Hofmeister1999; @Vasilev2019d]. Additionally, because the start of the next line falls in peripheral vision where visual acuity is limited, it is not well understood what visual features, if any, readers use to programme these saccades. Recent evidence suggests that the planning of return-sweeps may be distinct from that of shorter saccades that occur within the same line of text [@Slattery2019a]. Therefore, it is important to understand what oclumotor principles guide these long-range saccades. In the present study, we sought to find out if return-sweep saccades are influenced by the length of the first two words on the next line, which may serve as important visual cues for where to land on the next line.
+When readers reach the end of one line of text, their eyes need to make a long eye-movement to the start of the next line of text (known as a “return-sweep”). While these eye-movements were described more than a century ago [@Huey1900], surprisingly little is known about how they are programmed. In particular, return-sweep saccades are prone to error due to the large distance that the eyes have to travel [@Hofmeister1999; @Vasilev2019d]. Additionally, because the start of the next line falls in peripheral vision where visual acuity is limited, it is not well understood what visual features, if any, readers use to programme these saccades. Recent evidence suggests that the planning of return-sweeps may be distinct from that of shorter saccades that occur within the same line of text [@Slattery2019a]. Therefore, it is important to understand what oclumotor principles guide these long-range saccades. In the present study, we tested whether return-sweep saccades are influenced by the length of the first two words on the next line, which may serve as important visual cues for where to land on the next line.
 
 ## Saccadic targetting during reading
-Saccades allow readers to move their point of gaze from one word location to the next. Most reading saccades are short (7-9 letters on average [@Rayner2009]) and occur within the same line of text. The properties of such *intra-line* saccades are relatively well documented (e.g. CITATIONS), and theoretical accounts have been put forward to explain them. For example, in their classical paper, McConkie et al.  [-@McConkie1988], 
+Saccades allow readers to move their point of gaze from one word location to the next. Most reading saccades are short (7-9 letters on average [@Rayner2009]) and occur within the same line of text. The properties of such *intra-line* saccades are relatively well documented (e.g. [@Radach1998]), and theoretical accounts have been put forward to explain them. For example, in their classical paper, McConkie et al.  [-@McConkie1988], 
 
 Many models of reading assume that saccade targeting is word-based, with readers aiming for the centre of words (known as the *optimal viewing position* [OVP]). The OVP is the location within a word that maximises word recognition processes. Evidence from single word recognition studies has shown that fixating at or near the word's centre leads to faster word recognition times and fewer refixations. 
 
 
 ## Return-sweep saccades
 
-Return swee
+Return-sweeps are large saccades that take the reader's eye from the end of one line of text to the beginning of the next. To our knowledge, Huey () 
 
 
 
@@ -177,10 +179,9 @@ The study had 2 (*Word 1 length*: short vs long) x 2 (*Word 2 length*: short vs 
 The reading materials consisted of 92 declarative sentences written specifically for this study (23 per condition). The sentences all spanned two lines of text. The length of the first two words on the second line were experimentally manipulated to differ in their length, but were otherwise matched on their lexical frequency and predictability given the preceding context. Lexical frequencies were measured with the SUBTLEX-UK database [@VanHeuven2014]. Word predictabilities were generated with closed-form norming [@taylor1953cloze] using an independent sample of participants recruited from Prolific.com (*N=* `r nrow(Prolific_subs)`, `r Prolific_subs %>% filter(gender=='female') %>% nrow()` female, `r Prolific_subs %>% filter(gender=='male') %>% nrow()` male, `r Prolific_subs %>% filter(gender=='other') %>% nrow()` non-binary; Mean~age~= `r round(mean(Prolific_subs$age),2)` years, SD~age~= `r round(sd(Prolific_subs$age),2)` years, range: `r round(min(Prolific_subs$age),2)`-`r round(max(Prolific_subs$age),2)` years). An example sentence is shown in Fugure 1 and the descriptive statistics for the two target words are shown in Table 1.
 
 \
-Figure 1 \
-\textit{An Example Sentence Used in the Study}
 
-![](Figure1.png)
+![\textit{An Example Sentence Used in the Study.}](Figure1.png){#fig:stim width=100%}
+
 *Note*: The two target words are underlined for illustration purposes, but they appeared normally in the text.
 
 \
@@ -590,6 +591,10 @@ RS$W2len<- as.factor(RS$W2len)
 contrasts(RS$W1len)<- contr.sum(2)
 contrasts(RS$W2len)<-  contr.sum(2)
 
+RS<- RS %>% 
+  mutate(launchSite_c= scale(launchSite, center = T,
+                             scale = F )%>% as.numeric())
+
 
 if(!file.exists(paste(dir, '/Models/bm1.Rda', sep=''))){
   
@@ -643,6 +648,68 @@ tab$BF10[5]<- round(1/BF3$hypothesis$Evid.Ratio,3)
 BF4 = hypothesis(bm1, hypothesis = 'launchSite = 0', seed= 1234)
 tab$BF10[4]<- round(1/BF4$hypothesis$Evid.Ratio, 3)
 
+
+## corrective saccade landing positions
+
+if(!file.exists(paste(dir, '/Models/bm2.Rda', sep=''))){
+  
+  bm2<- brm(formula = corr_landStart ~ W1len*W2len + launchSite_c+ (W1len+W2len|sub) + (W1len+W2len|item), data = RS,
+            warmup = 1000, iter = 6000, chains = 10,  
+            sample_prior = TRUE, seed= 1234, 
+            prior =  c(set_prior('normal(0, 2)', class = 'b', coef= 'W1lenshort'),
+                       set_prior('normal(0, 2)', class = 'b', coef= 'W2lenshort'),
+                       set_prior('normal(0, 2)', class = 'b', coef= 'W1lenshort:W2lenshort'),
+                       set_prior('normal(0, 2)', class = 'b', coef= 'launchSite'),
+                       set_prior('normal(5, 5)', class = 'Intercept')))  
+  
+  save(bm2, file = paste(dir,'/Models/bm2.Rda', sep = ''))
+}else{
+  load(paste(dir,'/Models/bm2.Rda', sep=''))
+}
+
+
+## create table summary:
+
+post2 <- posterior_summary(
+    bm2,
+    pars = "^b_"   # fixed effects only
+)
+
+tab2 <- as.data.frame(post)
+tab2 <- tab2[, c("Estimate", "Est.Error", "Q2.5", "Q97.5")]
+
+colnames(tab2) <- c("b", "SE", "CrI_lower", "CrI_upper")
+tab2<-round(tab2, 3)
+
+rownames(tab2)<- c('Intercept', 'Word 1 length', 'Word 2 length', 'Launch site', 'Word 1 x Word 2 length' )
+
+tab2$BF10<-NA
+
+## Bayes factors:
+
+# Note: the Bayes Factor is BH_10, so values >1 indicate evidence for the alternative, and values <1 indicate 
+# evidence in support of the null. Brms reports them the other way around, but I reverse them here because I 
+# Think BF_10 reporting is somewhat more common
+
+# W1 length:
+BFc1 = hypothesis(bm2, hypothesis = 'W1lenshort = 0', seed= 1234)
+tab2$BF10[2]<- round(1/BFc1$hypothesis$Evid.Ratio,3)
+
+# W2 length:
+BFc2 = hypothesis(bm2, hypothesis = 'W2lens1 = 0', seed= 1234)
+tab2$BF10[3] <- round(1/BFc2$hypothesis$Evid.Ratio, 3)
+
+# Interaction:
+BFc3 = hypothesis(bm2, hypothesis = 'W1len1:W2len1 = 0', seed= 1234)
+1/BFc3$hypothesis$Evid.Ratio
+
+
+# Launch site:
+BFc4 = hypothesis(bm2, hypothesis = 'launchSite = 0', seed= 1234)
+1/BFc4$hypothesis$Evid.Ratio
+
+
+
 ```
 
 ```{r Table2, echo=FALSE, results='asis', message=FALSE, warning=FALSE}
@@ -660,6 +727,32 @@ kable(
 ```
 
 
+```{r posterior_plot, echo=FALSE, message=FALSE, warning=FALSE, fig.cap= 'Posterior distributions for return-sweep and corrective saccade landing positions.'}
+
+Posterior1<-bm1 %>%
+  spread_draws(b_Intercept, b_W1len1,b_W2len1, `b_W1len1:W2len1`) %>%
+  pivot_longer(cols = 5:7, names_to = 'condition', values_to = 'value')%>%
+ # mutate(condition_mean = b_Intercept + value) %>%
+  mutate(condition= as.factor(condition),
+         condition= fct_relevel(condition,"b_W1len1:W2len1",
+                                "b_W2len1", "b_W1len1"))%>%
+  ggplot(aes(y = condition, x = value)) +
+  geom_vline(xintercept = 0, linetype=2)+
+  stat_halfeye(color= 'darkred', alpha=0.75)+
+  theme_bw(16)+
+  scale_y_discrete(label = c('Word 1 length x\nWord 2 length',
+                             'Word 2 length\n(short vs long)',
+                             'Word 1 length\n(short vs long)'))+
+  labs(x= "Regression slope estimate [b]", y= "Condition", 
+       title = 'Return-sweep landing positions')+
+  theme(plot.title = element_text(hjust = 0.5))#,
+        #axis.title.y=element_blank(),
+        #axis.text.y=element_blank(),
+        #axis.ticks.y=element_blank())
+
+Posterior1
+
+```
 
 
 ## Acknowledgements
