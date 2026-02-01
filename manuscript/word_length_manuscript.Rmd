@@ -26,6 +26,7 @@ header-includes:
   - \AtBeginDocument{\thispagestyle{fancy}}
 
 csl: apa.csl
+citeproc: true
 fontsize: 12pt
 geometry: margin=1in
 ---
@@ -111,10 +112,18 @@ When we reach the end of one line of text, our eyes need to make a long eye-move
 
 When readers reach the end of one line of text, their eyes need to make a long eye-movement to the start of the next line of text (known as a “return-sweep”). While these eye-movements were described more than a century ago [@Huey1900], surprisingly little is known about how they are programmed. In particular, return-sweep saccades are prone to error due to the large distance that the eyes have to travel [@Hofmeister1999; @Vasilev2019d]. Additionally, because the start of the next line falls in peripheral vision where visual acuity is limited, it is not well understood what visual features, if any, readers use to programme these saccades. Recent evidence suggests that the planning of return-sweeps may be distinct from that of shorter saccades that occur within the same line of text [@Slattery2019a]. Therefore, it is important to understand what oclumotor principles guide these long-range saccades. In the present study, we tested whether return-sweep saccades are influenced by the length of the first two words on the next line, which may serve as important visual cues for where to land on the next line.
 
-## Saccadic targetting during reading
-Saccades allow readers to move their point of gaze from one word location to the next. Most reading saccades are short (7-9 letters on average [@Rayner2009]) and occur within the same line of text. The properties of such *intra-line* saccades are relatively well documented (e.g. [@Radach1998]), and theoretical accounts have been put forward to explain them. For example, in their classical paper, McConkie et al.  [-@McConkie1988], 
+## Saccadic targeting during reading
+Saccades allow readers to shift the focus of their fovea from one word location to the next. Most reading saccades are short, 7–9 letters on average [@Rayner2009], and occur within the same line of text. The properties of such *intra-line* saccades are relatively well documented [e.g., @McConkie1988; @mcconkie1989; @Radach1998; @Rayner2011a; @Vitu1995], and theoretical accounts have been put forward to explain them.
 
-Many models of reading assume that saccade targeting is word-based, with readers aiming for the centre of words (known as the *optimal viewing position* [OVP]). The OVP is the location within a word that maximises word recognition processes. Evidence from single word recognition studies has shown that fixating at or near the word's centre leads to faster word recognition times and fewer refixations. 
+Many models of reading assume that saccade targeting is word-based, with readers aiming for the centre of words (known as the *optimal viewing position* [OVP]). The OVP is the location within a word that maximises word recognition processes. Evidence from single word recognition studies has shown that fixating at or near the word's centre leads to faster recognition times, fewer refixations, and greater probability of correctly naming the word [@brysbaert1996;@nazir1991;@ORegan1983a;@oregan1984;@oregan1992]. In text reading, intra-line saccades typically land a little to the left of the word centre [@Rayner1979a; @Vitu1990]- a finding known as the *preferred viewing location* (PVL) effect. Saccade landing positions are also strongly influenced by the launch site of the saccade (i.e., where the saccade originated from). Saccades launched from a short distance tend to overshoot the word's centre, whereas saccades launched from a large distance tend to overshoot it [@Radach1998;@McConkie1988]. 
+
+In their classical paper, McConkie et al.  [-@McConkie1988] outlined 5 key principles that can explain the initial landing positions on words: 1) saccades have functional targets, typically the centre of words; 2) saccades are influenced by *saccadic range error* (SRE), whereby short saccades overshoot the target and long saccades undershoot it; 3) the influence of saccadic range is reduced following longer fixation durations, presumably as readers have more time to programme accurate saccades; 4) saccades are influenced by random variation of landing sites around the mean; and 5) this random variation increases with longer saccades. Therefore, it is the presence of a functional target, the SRE effect (and it's modulation by fixation duration) that allow McConkie et al. [-@McConkie1988] to explain the PVL and launch site effects. The rest of the principles determine the amount of variation present in landing positions.
+
+Many of these principles have since been adopted into different computational models of reading [e.g., @Engbert2005; @McDonald2005; @Reichle2009] and have become influential in explaining oculumotor control during reading. With that being said, some questions about their key assumptions have also emerged. For instance, recent studies have either failed to find a SRE effect in simple saccadic tasks or have found it only with some contraints (). Additionally, while the assumption that landing positions are modulated by the previous fixation duration has been implemented in prominent models such as E-Z Reader, the empirical evidence for this is quite limited. Nevertheless, McConkie et al.'s  [-@McConkie1988] model is a popular explanation of saccadic targeting during reading.
+
+
+
+
 
 
 ## Return-sweep saccades
@@ -691,24 +700,24 @@ tab2$BF10<-NA
 # evidence in support of the null. Brms reports them the other way around, but I reverse them here because I 
 # Think BF_10 reporting is somewhat more common
 
-# W1 length:
-BFc1 = hypothesis(bm2, hypothesis = 'W1lenshort = 0', seed= 1234)
-tab2$BF10[2]<- round(1/BFc1$hypothesis$Evid.Ratio,3)
-
-# W2 length:
-BFc2 = hypothesis(bm2, hypothesis = 'W2lens1 = 0', seed= 1234)
-tab2$BF10[3] <- round(1/BFc2$hypothesis$Evid.Ratio, 3)
-
-# Interaction:
-BFc3 = hypothesis(bm2, hypothesis = 'W1len1:W2len1 = 0', seed= 1234)
-1/BFc3$hypothesis$Evid.Ratio
-
-
-# Launch site:
-BFc4 = hypothesis(bm2, hypothesis = 'launchSite = 0', seed= 1234)
-1/BFc4$hypothesis$Evid.Ratio
-
-
+# # W1 length:
+# BFc1 = hypothesis(bm2, hypothesis = 'W1lenshort = 0', seed= 1234)
+# tab2$BF10[2]<- round(1/BFc1$hypothesis$Evid.Ratio,3)
+# 
+# # W2 length:
+# BFc2 = hypothesis(bm2, hypothesis = 'W2lens1 = 0', seed= 1234)
+# tab2$BF10[3] <- round(1/BFc2$hypothesis$Evid.Ratio, 3)
+# 
+# # Interaction:
+# BFc3 = hypothesis(bm2, hypothesis = 'W1len1:W2len1 = 0', seed= 1234)
+# 1/BFc3$hypothesis$Evid.Ratio
+# 
+# 
+# # Launch site:
+# BFc4 = hypothesis(bm2, hypothesis = 'launchSite = 0', seed= 1234)
+# 1/BFc4$hypothesis$Evid.Ratio
+# 
+# 
 
 ```
 

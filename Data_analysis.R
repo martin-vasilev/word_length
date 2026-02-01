@@ -75,7 +75,7 @@ BF3 = hypothesis(bm1, hypothesis = 'W1len1:W2len1 = 0', seed= 1234)
 
 
 # Launch site:
-BF4 = hypothesis(bm1, hypothesis = 'launchSite = 0', seed= 1234)
+BF4 = hypothesis(bm1, hypothesis = 'launchSite_c = 0', seed= 1234)
 1/BF4$hypothesis$Evid.Ratio
 
 
@@ -123,10 +123,7 @@ if(!file.exists('Models/bm2.Rda')){
   bm2<- brm(formula = corr_landStart ~ W1len*W2len + launchSite_c+ (W1len+W2len|sub) + (W1len+W2len|item), data = RS,
             warmup = 1000, iter = 6000, chains = 10,  
             sample_prior = TRUE, seed= 1234, 
-            prior =  c(set_prior('normal(0, 2)', class = 'b', coef= 'W1lenshort'),
-                       set_prior('normal(0, 2)', class = 'b', coef= 'W2lenshort'),
-                       set_prior('normal(0, 2)', class = 'b', coef= 'W1lenshort:W2lenshort'),
-                       set_prior('normal(0, 2)', class = 'b', coef= 'launchSite'),
+            prior =  c(set_prior('normal(0, 2)', class = 'b'),
                        set_prior('normal(5, 5)', class = 'Intercept')))  
   
   save(bm2, file = 'Models/bm2.Rda')
@@ -145,20 +142,20 @@ summary(bm2)
 # Think BF_10 reporting is somewhat more common
 
 # W1 length:
-BFc1 = hypothesis(bm2, hypothesis = 'W1lenshort = 0', seed= 1234)
+BFc1 = hypothesis(bm2, hypothesis = 'W1len1 = 0', seed= 1234)
 1/BFc1$hypothesis$Evid.Ratio
 
 # W2 length:
-BFc2 = hypothesis(bm2, hypothesis = 'W2lenshort = 0', seed= 1234)
+BFc2 = hypothesis(bm2, hypothesis = 'W2len1 = 0', seed= 1234)
 1/BFc2$hypothesis$Evid.Ratio
 
 # Interaction:
-BFc3 = hypothesis(bm2, hypothesis = 'W1lenshort:W2lenshort = 0', seed= 1234)
+BFc3 = hypothesis(bm2, hypothesis = 'W1len1:W2len1 = 0', seed= 1234)
 1/BFc3$hypothesis$Evid.Ratio
 
 
 # Launch site:
-BFc4 = hypothesis(bm2, hypothesis = 'launchSite = 0', seed= 1234)
+BFc4 = hypothesis(bm2, hypothesis = 'launchSite_c = 0', seed= 1234)
 1/BFc4$hypothesis$Evid.Ratio
 
 
