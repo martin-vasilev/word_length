@@ -2,7 +2,7 @@
 title: >
   Do readers use word length information to guide their eyes to a new line of text?
 author:
-  - Rachel Lee, Sumaya Musse, Al-Haitham Miah, Hainuo Wang,
+  - Rachel Lee, Sumaya Musse, Abdur Razzaque Miah, Hainuo Wang,
   - Adam J. Parker, Martin R. Vasilev*
 
 
@@ -654,7 +654,7 @@ tab$BF10[5]<- round(1/BF3$hypothesis$Evid.Ratio,3)
 
 
 # Launch site:
-BF4 = hypothesis(bm1, hypothesis = 'launchSite = 0', seed= 1234)
+BF4 = hypothesis(bm1, hypothesis = 'launchSite_c = 0', seed= 1234)
 tab$BF10[4]<- round(1/BF4$hypothesis$Evid.Ratio, 3)
 
 
