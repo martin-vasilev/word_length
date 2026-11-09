@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2026.2.3)  19 FEB 2026 16:18
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2026.2.3)  20 SEP 2026 09:51
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1260,7 +1260,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 [4]
 LaTeX Font Info:    Font shape `TU/TimesNewRoman(0)/b/n' will be
-(Font)              scaled to size 12.0pt on input line 278.
+(Font)              scaled to size 12.0pt on input line 280.
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1278,7 +1278,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 [6]
 LaTeX Font Info:    Font shape `TU/TimesNewRoman(0)/m/n' will be
-(Font)              scaled to size 8.4pt on input line 371.
+(Font)              scaled to size 8.4pt on input line 373.
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1287,14 +1287,14 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [7]
-Underfull \hbox (badness 10000) in paragraph at lines 376--377
+Underfull \hbox (badness 10000) in paragraph at lines 378--379
 
  []
 
-File: Figure1.png Graphic file (type bmp)
-<Figure1.png>
+File: word_length_manuscript_files/Figure1.png Graphic file (type bmp)
+<word_length_manuscript_files/Figure1.png>
 
-Underfull \hbox (badness 10000) in paragraph at lines 387--388
+Underfull \hbox (badness 10000) in paragraph at lines 389--390
 
  []
 
@@ -1306,7 +1306,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [8]
-Underfull \hbox (badness 10000) in paragraph at lines 411--412
+Underfull \hbox (badness 10000) in paragraph at lines 413--414
 
  []
 
@@ -1334,13 +1334,13 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [11]
-File: word_length_manuscript_files/figure-latex/Figure 2-1.pdf Graphic file (type pdf)
-<use word_length_manuscript_files/figure-latex/Figure 2-1.pdf>
+File: word_length_manuscript_files/word_length_manuscript_files/figure-latex/Figure 2-1.pdf Graphic file (type pdf)
+<use word_length_manuscript_files/word_length_manuscript_files/figure-latex/Figure 2-1.pdf>
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-File: word_length_manuscript_files/figure-latex/posterior_plot-1.pdf Graphic file (type pdf)
-<use word_length_manuscript_files/figure-latex/posterior_plot-1.pdf>
+File: word_length_manuscript_files/word_length_manuscript_files/figure-latex/posterior_plot-1.pdf Graphic file (type pdf)
+<use word_length_manuscript_files/word_length_manuscript_files/figure-latex/posterior_plot-1.pdf>
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1398,19 +1398,27 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[18] (./word_length_manuscript.aux)
+[18]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[19] (./word_length_manuscript.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 19031 strings out of 470190
- 350064 string characters out of 5477039
- 913422 words of memory out of 5000000
- 47327 multiletter control sequences out of 15000+600000
+ 19040 strings out of 470190
+ 350947 string characters out of 5477039
+ 913717 words of memory out of 5000000
+ 47335 multiletter control sequences out of 15000+600000
  634416 words of font info for 112 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 90i,12n,116p,365b,446s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,12n,116p,367b,446s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on word_length_manuscript.pdf (18 pages).
+Output written on word_length_manuscript.pdf (19 pages).

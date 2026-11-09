@@ -34,12 +34,13 @@ plot(ggeffect(m1, terms = c('launchSite')))
 library(brms)
 
 # Return-sweep landing positions:
+options(brms.backend = "cmdstanr")
 
 if(!file.exists('Models/bm1.Rda')){
   
   bm1<- brm(formula = landStart ~ W1len*W2len + launchSite_c+(W1len+W2len|sub) + (W1len+W2len|item), data = RS,
             warmup = 1000, iter = 6000, chains = 10,  
-            sample_prior = TRUE, seed= 1234, 
+            sample_prior = TRUE, seed= 1234,
             prior =  c(set_prior('normal(0, 2)', class = 'b'),
                        set_prior('normal(5, 5)', class = 'Intercept')))
   
