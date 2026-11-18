@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.11.16)  16 NOV 2026 17:08
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.11.16)  18 NOV 2026 13:52
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -40,7 +40,7 @@ Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
 Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
 Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
 ) (c:/Users/Martin/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/geometry/geometry.sty
-Package: geometry 2026/11/03 v6.1 Page Geometry
+Package: geometry 2026/11/15 v6.2 Page Geometry
 (c:/Users/Martin/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/keyval.sty
 Package: keyval 2026-06-01 v1.15 key=value parser (DPC)
 \KV@toks@=\toks17
@@ -1319,6 +1319,30 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 [13]
 File: word_length_manuscript_files/figure-latex/Figure 2-1.pdf Graphic file (type pdf)
 <use word_length_manuscript_files/figure-latex/Figure 2-1.pdf>
+LaTeX Font Info:    Font shape `TU/TimesNewRoman(0)/m/n' will be
+(Font)              scaled to size 11.0pt on input line 730.
+LaTeX Font Info:    Calculating math sizes for size <11> on input line 730.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
+(Font)              scaled to size 11.41508pt on input line 730.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
+(Font)              scaled to size 7.99052pt on input line 730.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
+(Font)              scaled to size 5.70753pt on input line 730.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
+(Font)              scaled to size 11.41626pt on input line 730.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
+(Font)              scaled to size 7.99133pt on input line 730.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
+(Font)              scaled to size 5.70813pt on input line 730.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
+(Font)              scaled to size 11.41391pt on input line 730.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
+(Font)              scaled to size 7.9897pt on input line 730.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
+(Font)              scaled to size 5.70695pt on input line 730.
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
 File: word_length_manuscript_files/figure-latex/posterior_plot-1.pdf Graphic file (type pdf)
 <use word_length_manuscript_files/figure-latex/posterior_plot-1.pdf>
 
@@ -1352,7 +1376,9 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[17]
+[17
+
+]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1360,9 +1386,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[18
-
-]
+[18]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1394,27 +1418,19 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[22]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
-
-[23] (./word_length_manuscript.aux)
+[22] (./word_length_manuscript.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-09-09>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 18583 strings out of 469637
- 345795 string characters out of 5461723
- 915559 words of memory out of 5000000
- 47440 multiletter control sequences out of 15000+600000
- 632288 words of font info for 94 fonts, out of 8000000 for 9000
+ 18613 strings out of 469637
+ 346832 string characters out of 5461723
+ 914620 words of memory out of 5000000
+ 47458 multiletter control sequences out of 15000+600000
+ 635196 words of font info for 113 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  90i,12n,116p,1495b,467s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on word_length_manuscript.pdf (23 pages).
+Output written on word_length_manuscript.pdf (22 pages).

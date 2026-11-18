@@ -467,7 +467,7 @@ preproc<- readLines(paste(dir, '/preproc/Preproc_summary.txt', sep= ''))
 ```
 
 
-Participants' average comprehension accuracy was `r round(mean(avg_acc$M),2)` % (*SD*= `r round(sd(avg_acc$M),2)` %; range: `r round(min(avg_acc$M),2)` - `r round(max(avg_acc$M),2)`%). Prior to analysis, the data was processed manually with EyeDoctor [@Stracuzzi2009] to align the vertical position of fixations. During pre-processing, `r as.numeric(regmatches(preproc[1], regexpr("[0-9]+\\.?[0-9]*", preproc[1])))` % of trials were removed due to data loss, `r as.numeric(regmatches(preproc[2], regexpr("[0-9]+\\.?[0-9]*", preproc[2])))` % due to a lack of a return-sweep, `r as.numeric(regmatches(preproc[3], regexpr("[0-9]+\\.?[0-9]*", preproc[3])))` % due to blinks on or around the return sweep, `r as.numeric(regmatches(preproc[4], regexpr("[0-9]+\\.?[0-9]*", preproc[4])))` % due to fixations < 80s or >1000 ms. This left `r as.numeric(regmatches(preproc[5], regexpr("[0-9]+\\.?[0-9]*", preproc[5])))` % of the data for analysis.
+Participants' average comprehension accuracy was `r round(mean(avg_acc$M),2)` % (*SD*= `r round(sd(avg_acc$M),2)` %; range: `r round(min(avg_acc$M),2)` - `r round(max(avg_acc$M),2)`%). Prior to analysis, the eye-tracking data was processed manually with EyeDoctor [@Stracuzzi2009] to align the vertical position of fixations. During pre-processing, `r as.numeric(regmatches(preproc[1], regexpr("[0-9]+\\.?[0-9]*", preproc[1])))` % of trials were removed due to data loss, `r as.numeric(regmatches(preproc[2], regexpr("[0-9]+\\.?[0-9]*", preproc[2])))` % due to a lack of a return-sweep, `r as.numeric(regmatches(preproc[3], regexpr("[0-9]+\\.?[0-9]*", preproc[3])))` % due to blinks on or around the return sweep, `r as.numeric(regmatches(preproc[4], regexpr("[0-9]+\\.?[0-9]*", preproc[4])))` % due to fixations < 80s or >1000 ms. This left `r as.numeric(regmatches(preproc[5], regexpr("[0-9]+\\.?[0-9]*", preproc[5])))` % of the data for analysis.
 
 ## Confirmatory analyses
 
@@ -487,14 +487,17 @@ RS_descr<- RS %>%
   group_by(Word, Word_length)%>%
   summarise(Mean_LP= mean(landStart),
             SD_LP= sd(landStart),
+            Mean_CS_prob= mean(undersweep_prob, na.rm= T),
+            SD_CS_prob= sd(undersweep_prob, na.rm= T),
             Mean_CS= mean(corr_landStart, na.rm=T),
             SD_CS= sd(corr_landStart, na.rm=T))%>%mutate(
     LP = sprintf("%.2f (%.2f)", Mean_LP, SD_LP),
+    CS_prob= sprintf("%.2f (%.2f)", Mean_CS_prob, SD_CS_prob),
     CS = sprintf("%.2f (%.2f)", Mean_CS, SD_CS)
   ) %>%
-  select(Word, Word_length, LP, CS)
+  select(Word, Word_length, LP, CS_prob, CS)
 
-colnames(RS_descr)<- c("Word", "Length", "Return-sweep landing position", "Corrective saccade landing position")
+colnames(RS_descr)<- c("Word", "Length", "Return-sweep landing position", "Corrective saccade probability", "Corrective saccade landing position")
 
 ```
 
@@ -505,99 +508,228 @@ RS_descr %>%
   ungroup() %>%
   rename(
     `Word length` = Length,
-    `Return-sweep landing position (Mean (SD))` =
+    `Return-sweep landing position ` =
       `Return-sweep landing position`,
-    `Corrective saccade landing position (Mean (SD))` =
-      `Corrective saccade landing position`
+    `Corrective saccade landing position` =
+      `Corrective saccade landing position`,
+    `Corrective saccade probability` =
+      `Corrective saccade probability`
   ) %>%
   kable(
     format = "latex",
     booktabs = TRUE,
-    caption = "\\textit{Descriptive statistics for return-sweep and corrective saccade landing positions}",
+    caption = "\\textit{Mean descriptive statistics for return-sweeps and corrective saccades (SDs in parenthesis)}",
     align = "llcc"
   ) %>%
-  column_spec(3, width = "5cm") %>%
-  column_spec(4, width = "5cm")
+  column_spec(3, width = "3cm") %>%
+  column_spec(4, width = "3cm")%>%
+  column_spec(5, width = "3cm")
 
 ```
 
 
-```{r Figure 2, echo=FALSE, fig.cap= 'Mean landing positions for return-sweeps and corrective saccades. Error bars show 1 SE.', message=FALSE, warning=FALSE}
+```{r Figure 2, fig.width= 10, fig.height=6, echo=FALSE, fig.cap= 'Mean landing positions for return-sweeps and corrective saccades. Error bars show 1 SE.', message=FALSE, warning=FALSE}
 
-fun_mean <- function(x, rounding= 2){
-  return(data.frame(y=mean(x),label= paste("M= ", round(mean(x,na.rm=T), 2), sep= '')))}
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(ggdist)
 
-# aggregate data by subjects and conditions:
+# ----------------------------------
+# 1. Prepare data
+# ----------------------------------
 
-RS2<- RS%>%
-  mutate(`Word length`= Word_length)%>%
- # filter(corr_landStart<50)%>%
-  select(-c(undersweep_prob, prev_fix_dur))%>%
-  pivot_longer(cols=landStart: corr_landStart, names_to = "Measure", values_to = 'Landing_position')%>%
-  mutate(Measure= ifelse(Measure== 'landStart',
-                         'Return-sweep',
-                         'Corrective saccade'))%>%
-   group_by(Word, `Word length`, Measure) %>%
-  summarise(Mean= mean(Landing_position, na.rm=T),
-             SD= sd(Landing_position, na.rm=T),
-             SE= SD/sqrt(length(unique(RS$sub))))%>%
-  mutate(Measure= as.factor(Measure))%>%
-  mutate(Measure= fct_relevel(Measure, 'Return-sweep','Corrective saccade' ))
+plot_data <- RS %>%
+  group_by(sub, Word, Word_length) %>%
+  summarise(
+    M_RS = mean(landStart, na.rm = TRUE),
+    M_CS = mean(corr_landStart, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  pivot_longer(
+    cols = c(M_RS, M_CS),
+    names_to = "Measure",
+    values_to = "Mean"
+  ) %>%
+  mutate(
+    Measure = factor(
+      Measure,
+  levels = c("M_RS", "M_CS"),
+  labels = c(
+    "Return-sweep landing position",
+    "Corrective saccade landing position"
+  )
+      ),
+    Word = factor(Word),
+    Word_length = factor(
+      Word_length,
+      levels = c("short", "long")
+    )
+  ) %>%
+  filter(is.finite(Mean))
 
 
-RS2 %>% ggplot(aes(x= Word, y= Mean, colour= `Word length`,
-                   fill= `Word length`, ymin= Mean- SE, ymax= Mean+SE))+
-  geom_bar(stat= 'identity',
-           position = position_dodge(1))+
-  facet_wrap(~Measure)+
-  geom_errorbar(position = position_dodge(1), width= .2,   colour= "black")+
-  theme_bw(16)+
-  labs(x= "Word on the line", y= "Landing position (in char.)")+
-  scale_color_manual(values=pallete1[4:5])+
-  scale_fill_manual(values=pallete1[4:5])+ 
-  theme(legend.position = 'bottom')
+# ----------------------------------
+# 2. Set spacing parameters
+# ----------------------------------
 
-# 
-# 
-# RS2%>%
-#   
-# 
-#   ggplot(aes(x = Word_length, y = Mean,
-#                       color= Word, fill= Word)) +
-#   ylim(-2,20)+
-#   facet_wrap(~Measure+Word, scales= "free_y")+
-#   
-#   #geom_boxplot(fill=NA)+
-# 
-#   # ggdist::stat_halfeye(
-#   #   adjust = .5,
-#   #   width = .6,
-#   #   .width = 0,
-#   #   justification = -.3,
-#   #   point_colour = NA) +
-#   geom_boxplot(
-#     width = .25,
-#     outlier.shape = NA, fill= NA
-#   ) +
-#   geom_point(
-#     size = 1.7,
-#     alpha = .3,
-#     position = position_jitter(
-#       seed = 1, width = .1
-#     )
-#   ) +
-#   coord_cartesian(clip = "off")+
-#   scale_color_manual(values=pallete1[1:2])+
-#   scale_fill_manual(values=pallete1[1:2])+
-#   theme_classic(20) +ylab("Landing posiiton (in characters)")+
-#   xlab("Word length")+
-#   theme(legend.position = 'none',
-#         strip.background = element_rect(colour=NA, fill=NA),
-#         strip.text = element_text(face="bold"))+
-#   stat_summary(fun = mean, geom="point",colour="black", size=4) +
-#   stat_summary(fun.data = fun_mean, geom="text", vjust=-1.15,
-#                hjust= 0.75, colour="black", size= 7)
+word_spacing <- 1.5   # Distance between Word 1 and Word 2
+group_gap    <- 0.55  # Distance between short and long
+element_gap  <- 0.16  # Distance between density and boxplot
 
+plot_data <- plot_data %>%
+  mutate(
+    x_base = 1 + (as.numeric(Word) - 1) * word_spacing,
+
+    # Short on left, long on right
+    direction = if_else(Word_length == "short", -1, 1),
+
+    # Group centres
+    x_group = x_base + direction * group_gap / 2,
+
+    # Density on outside; boxplot and dots together
+    x_density = x_group + direction * element_gap,
+    x_box     = x_group,
+    x_point   = x_group
+  )
+
+
+# ----------------------------------
+# 3. Define colours
+# ----------------------------------
+
+plot_colours <- c(
+  short = pallete1[1],
+  long  = pallete1[2]
+)
+
+
+# ----------------------------------
+# 4. Create graph
+# ----------------------------------
+
+p <- ggplot(
+  plot_data,
+  aes(
+    y = Mean,
+    group = interaction(Word, Word_length)
+  )
+) +
+
+  facet_wrap(~Measure) +
+
+  # SHORT: density extending left
+  ggdist::stat_halfeye(
+    data = filter(plot_data, Word_length == "short"),
+    aes(
+      x = x_density,
+      fill = Word_length
+    ),
+    side = "left",
+    justification = 1,
+    orientation = "vertical",
+    adjust = 0.5,
+    width = 0.16,
+    .width = 0,
+    point_colour = NA
+  ) +
+
+  # LONG: density extending right
+  ggdist::stat_halfeye(
+    data = filter(plot_data, Word_length == "long"),
+    aes(
+      x = x_density,
+      fill = Word_length
+    ),
+    side = "right",
+    justification = 0,
+    orientation = "vertical",
+    adjust = 0.5,
+    width = 0.25,
+    .width = 0,
+    point_colour = NA,
+    show.legend = FALSE
+  ) +
+
+  # Scatter points BEHIND boxplots
+  geom_point(
+    aes(
+      x = x_point,
+      colour = Word_length
+    ),
+    size = 1.7,
+    alpha = 0.35,
+    position = position_jitter(
+      width = 0.09,
+      height = 0,
+      seed = 1
+    )
+  ) +
+
+  # Wider boxplots ON TOP of points
+  geom_boxplot(
+    aes(
+      x = x_box,
+      colour = Word_length
+    ),
+    width = 0.14,
+    outlier.shape = NA,
+    fill = "white",
+    alpha= .6,
+    linewidth = 0.8,
+    position = "identity"
+  ) +
+
+  # X-axis
+  scale_x_continuous(
+    breaks = 1 +
+      (seq_along(levels(plot_data$Word)) - 1) * word_spacing,
+    labels = levels(plot_data$Word),
+    expand = expansion(add = 0.5)
+  ) +
+
+  # Colours
+  scale_colour_manual(
+    values = plot_colours,
+    name = "Word length"
+  ) +
+
+  scale_fill_manual(
+    values = plot_colours,
+    name = "Word length"
+  ) +
+
+  # One legend
+guides(
+  colour = "none",
+  fill = guide_legend(
+    override.aes = list(
+      alpha = 1,
+      colour = NA
+    )
+  )
+)+
+
+  labs(
+    x = "Word on the new line",
+    y = "Mean landing position (in char.)"
+  ) +
+
+  coord_cartesian(clip = "off") +
+
+  theme_classic(20) +
+
+  theme(
+    legend.position = "bottom",
+    strip.background = element_rect(
+      fill = "white",
+      colour = "black"
+    ),
+    strip.text = element_text(size = 15)
+  )
+
+# Display graph
+p
 ```
 
 ```{r brms, echo=FALSE, message=FALSE, warning=FALSE}
@@ -694,7 +826,7 @@ post2 <- posterior_summary(
     pars = "^b_"   # fixed effects only
 )
 
-tab2 <- as.data.frame(post)
+tab2 <- as.data.frame(post2)
 tab2 <- tab2[, c("Estimate", "Est.Error", "Q2.5", "Q97.5")]
 
 colnames(tab2) <- c("b", "SE", "CrI_lower", "CrI_upper")
@@ -710,38 +842,77 @@ tab2$BF10<-NA
 # evidence in support of the null. Brms reports them the other way around, but I reverse them here because I 
 # Think BF_10 reporting is somewhat more common
 
-# # W1 length:
-# BFc1 = hypothesis(bm2, hypothesis = 'W1lenshort = 0', seed= 1234)
-# tab2$BF10[2]<- round(1/BFc1$hypothesis$Evid.Ratio,3)
-# 
-# # W2 length:
-# BFc2 = hypothesis(bm2, hypothesis = 'W2lens1 = 0', seed= 1234)
-# tab2$BF10[3] <- round(1/BFc2$hypothesis$Evid.Ratio, 3)
-# 
-# # Interaction:
-# BFc3 = hypothesis(bm2, hypothesis = 'W1len1:W2len1 = 0', seed= 1234)
-# 1/BFc3$hypothesis$Evid.Ratio
-# 
-# 
-# # Launch site:
-# BFc4 = hypothesis(bm2, hypothesis = 'launchSite = 0', seed= 1234)
-# 1/BFc4$hypothesis$Evid.Ratio
-# 
-# 
+# W1 length:
+BFc1 = hypothesis(bm2, hypothesis = 'W1len1 = 0', seed= 1234)
+tab2$BF10[2]<- round(1/BFc1$hypothesis$Evid.Ratio,3)
+
+# W2 length:
+BFc2 = hypothesis(bm2, hypothesis = 'W2len1 = 0', seed= 1234)
+tab2$BF10[3] <- round(1/BFc2$hypothesis$Evid.Ratio, 3)
+
+# Interaction:
+BFc3 = hypothesis(bm2, hypothesis = 'W1len1:W2len1 = 0', seed= 1234)
+tab2$BF10[5] <- round(1/BFc3$hypothesis$Evid.Ratio, 3)
+
+
+# Launch site:
+BFc4 = hypothesis(bm2, hypothesis = 'launchSite_c = 0', seed= 1234)
+tab2$BF10[4] <- round(1/BFc4$hypothesis$Evid.Ratio, 3)
 
 ```
 
 ```{r Table2, echo=FALSE, results='asis', message=FALSE, warning=FALSE}
 
+library(kableExtra)
+library(dplyr)
+
+# Function to format each model's results
+format_tab <- function(x) {
+  x %>%
+    mutate(
+      CrI = sprintf("[%.3f, %.3f]", CrI_lower, CrI_upper)
+    ) %>%
+    select(b, SE, CrI, BF10)
+}
+
+# Format both tables
+tab1_fmt <- format_tab(tab)
+tab2_fmt <- format_tab(tab2)
+
+# Combine side by side
+combined_tab <- cbind(
+  Predictor = rownames(tab),
+  tab1_fmt,
+  tab2_fmt
+)
+
+rownames(combined_tab) <- NULL
+
+# Create LaTeX table
 kable(
-  tab,
+  combined_tab,
   format = "latex",
   booktabs = TRUE,
-  align = "c",
-  escape = TRUE,
-  caption = "\\textit{Summary of Bayesian Linear Mixed Effects Model for Return-sweep Landing Positions.}"
+  row.names = FALSE,
+  escape = FALSE,
+  align = c("l", rep("c", 8)),
+  col.names = c(
+    "Predictor",
+    rep(c("$b$", "SE", "95\\% CrI", "$BF_{10}$"), 2)
+  ),
+  caption = "\\textit{Summary of Bayesian Linear Mixed Effects Models for Return-sweep and Corrective Saccade Landing Positions.}"
 ) |>
-  kable_styling(latex_options = c("hold_position"))
+  add_header_above(
+    c(
+      " " = 1,
+      "Return-sweep landing positions" = 4,
+      "Corrective saccade landing positions" = 4
+    )
+  ) |>
+  kable_styling(
+    latex_options = c("hold_position", "scale_down"),
+    font_size = 12
+  )
 
 ```
 
