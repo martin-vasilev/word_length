@@ -1,30 +1,30 @@
 ---
-title: >
+title: |
   Do readers use word length information to guide their eyes to a new line of text?
 author:
-  - Rachel Lee, Sumaya Musse, Abdur Razzaque Miah, Hainuo Wang, Yixuan Zheng,
-  - Adam J. Parker, Martin R. Vasilev*
-
-
+- Rachel Lee, Sumaya Musse, Abdur Razzaque Miah, Hainuo Wang, Yixuan Zheng,
+- Adam J. Parker, Martin R. Vasilev*
 bibliography: references.bib
 output:
-  pdf_document:
-    latex_engine: xelatex
+  word_document: default
   html_document:
     df_print: paged
+  pdf_document:
+    latex_engine: xelatex
 header-includes:
-  - \usepackage{fontspec}
-  - \setmainfont{Times New Roman}
-  - \setmonofont{Consolas}
-  - \usepackage{setspace}
-  - \doublespacing
-  - \usepackage{fancyhdr}
-  - \pagestyle{fancy}
-  - \fancyhf{}
-  - \fancyhead[R]{\thepage}
-  - \renewcommand{\headrulewidth}{0pt}
-  - \AtBeginDocument{\thispagestyle{fancy}}
-
+- \usepackage{fontspec}
+- \setmainfont{Times New Roman}
+- \setmonofont{Consolas}
+- \usepackage{setspace}
+- \doublespacing
+- \usepackage{fancyhdr}
+- \pagestyle{fancy}
+- \fancyhf{}
+- \fancyhead[R]{\thepage}
+- \renewcommand{\headrulewidth}{0pt}
+- \AtBeginDocument{\thispagestyle{fancy}}
+- \usepackage{float}
+- \usepackage{placeins}
 csl: apa.csl
 citeproc: true
 fontsize: 12pt
@@ -151,7 +151,7 @@ There are a few possible ways in which landing positions may be affected. Due to
 
 *Return-sweep landing positions*:
 
-**H1**: If word length information on the next line is used for return-sweep planning, landing positions should shift to the right with longer compared to shorter first and second words on the new line (i.e., a main effect of word length). This would be in line with "centre of gravity" effects [@Findlay1982; @Findlay1997; @Vitu1991; @Vitu2008], where bigger objects may attract the eyes towards themselves, with nothing to the left of the text margin to counter them (blank space). 
+**H1**: If word length information on the next line is used for return-sweep planning, landing positions should shift to the right with longer compared to shorter first and second words on the new line. This would be in line with "centre of gravity" effects [@Findlay1982; @Findlay1997; @Vitu1991; @Vitu2008], where bigger objects may attract the eyes towards themselves, with nothing to the left of the text margin to counter them (blank space). 
 
 **H2**: If word length information is used, but only the first word on the next line matters, there should be a word length effect only on the first, but not the second word. This would be because longer first words would lead to return-sweeps landing further to the right of the margin than short words, but the second word's length would not show such an effect (i.e., no difference between short and long words). This may be predicted by a "strong" version of the optimal viewing position (OVP) account of saccade targeting [@McConkie1988], where readers aim for the centre of the next word. The longer the first word is, the further the OVP will shift to the right, so landing positions should also move accordingly.
 
@@ -159,9 +159,9 @@ There are a few possible ways in which landing positions may be affected. Due to
 
 *Corrective saccades landing positions*:
 
-Corrective saccades occur whenever the return-sweep saccade is followed by another leftward saccade [@Hofmeister1998]. Under the assumption that these leftwards saccades "correct" the initial landing position to be closer to the intended saccade target, this variable may reveal interesting information about what readers were originally targeting. However, this variable may also be influenced by both information obtained before the return-sweep, and retinal feedback from the new line after the return-sweep [@Tian2013]. Therefore, whereas the source of the effect for this variable may be more difficult to ascertain, any presence of word length effects would suggest that readers are guided by the length of the first two words to find the optimal location to start parsing the words on the new line.
+Corrective saccades occur whenever the return-sweep saccade is followed by another leftward saccade [@Hofmeister1998]. Under the assumption that these leftwards saccades "correct" the initial landing position to be closer to the intended saccade target, this variable may reveal interesting information about what readers were originally targeting. However, this variable may also be influenced by both information obtained before the return-sweep, and retinal feedback from the new line after the return-sweep [@Tian2013]. Therefore, while the origin of the effect for this variable may be more difficult to ascertain, any presence of word length effects would suggest that readers are guided by the length of the first two words to find the optimal location to start parsing the words on the new line.
 
-**H4**: If readers use word length information to correct their initial landing position, corrective saccades should land closer to the left margin with shorter compared to longer words.
+**H4**: If readers use word length information to correct their initial landing position, corrective saccades should land closer to the left margin with shorter compared to longer first and second words.
 
 **H5**: The effect in H4 may be more pronounced for the first word on the new line compared to the second one. This can again be explained by an OVP effect where readers aim to get closer to the OVP of the first word with their corrective saccade. 
 
@@ -447,6 +447,8 @@ The data was analysed with Bayesian (Generalised) Linear Mixed Effect Models wit
 
 Random intercepts were added for both participants and items [@Baayen2008]. Additionally, random slopes for Word 1 length and Word 2 length were added for both participants and items [@Barr2013]. Sum contrast coding was used for the effect of Word 1 and Word 2 length (long word: 1; short word: -1). Launch site was centred at 0 and added as a covariate to the models. BFs~10~ >3 were taken as evidence for the presence of an effect, while BFs~10~< 1/3 were taken as evidence against the presence of an effect.
 
+\FloatBarrier
+
 \begin{center}
 \section*{Results}
 \end{center}
@@ -471,7 +473,11 @@ Participants' average comprehension accuracy was `r round(mean(avg_acc$M),2)` % 
 
 ## Confirmatory analyses
 
-Descriptive statistics are shown in Table 2 and the results are visualised in Figure 2. The LMM results are shown in Table 3.
+Descriptive statistics are shown in Table 2 and the results are visualised in Figure 2. The LMM results are shown in Table 3. 
+
+### Return-sweep landing positions
+
+The length of the first word did not have a reliable influence on return-sweep landing positions on the second line. While the model estimated a small effect of ~ 0.09 characters and the 95% CrI excluded 0 (see Figure 3a), the BF nonetheless favoured the null hypothesis of no difference. Similarly, the length of the second word also had no reliable influence on return-sweep landing positions. There was also no reliable interaction between the word length effects on the first and second word. The Bayes Factors for all effects favoured the null hypothesis of no difference. Therefore, landing positions were not affected by the length of the first two words on the new line. This result is most consistent with the left margin hypothesis (*H3*), which predicted that readers aim for the same location relative to the left margin on every trial.
 
 ```{r descriptives, echo=FALSE, include=FALSE}
 
@@ -502,7 +508,7 @@ colnames(RS_descr)<- c("Word", "Length", "Return-sweep landing position", "Corre
 ```
 
 
-```{r Table 2, echo=FALSE}
+```{r Table 2, echo=FALSE, results='asis'}
 
 RS_descr %>%
   ungroup() %>%
@@ -521,14 +527,18 @@ RS_descr %>%
     caption = "\\textit{Mean descriptive statistics for return-sweeps and corrective saccades (SDs in parenthesis)}",
     align = "llcc"
   ) %>%
+ column_spec(5, width = "3cm") %>%
   column_spec(3, width = "3cm") %>%
-  column_spec(4, width = "3cm")%>%
-  column_spec(5, width = "3cm")
+   column_spec(4, width = "3cm") %>%
+  kable_styling(
+    latex_options = c("HOLD_position", "scale_down"),
+    font_size = 12
+  )
 
 ```
 
 
-```{r Figure 2, fig.width= 10, fig.height=6, echo=FALSE, fig.cap= 'Mean landing positions for return-sweeps and corrective saccades. Error bars show 1 SE.', message=FALSE, warning=FALSE}
+```{r Figure 2, fig.width=10, fig.height=6, fig.pos='H', fig.align='center', out.width='\\linewidth', echo=FALSE, fig.cap='Distribution and median landing positions for return-sweeps and corrective saccades. Dots indicate individual subject means.', message=FALSE, warning=FALSE}
 
 library(dplyr)
 library(tidyr)
@@ -732,6 +742,10 @@ guides(
 p
 ```
 
+### Corrective saccade landing positions
+
+Corrective saccade probability is presented descriptively in Table 2. The overall, the probability of making a correction in the experiment was `r round(mean(RS$undersweep_prob),2)` (*SD*= `r round(sd(RS$undersweep_prob),2)`). The landing positions of these corrective saccades were influenced by the length of the first word. When the first word was long, corrective saccades landed ~ 0.44 characters to the right compared to when it was short. The Bayes Factor very strongly supported the presence of a true difference. However, the length of the second word had no influence on corrective saccade landing position, and neither was there an interaction between the length of the first and the second word. Therefore, while the length of the first word did not affect return-sweep landing positions, the corrective saccades were influenced by the length of the first word, in line with the OVP account (*H5*).
+
 ```{r brms, echo=FALSE, message=FALSE, warning=FALSE}
 
 load(paste(dir,"/data/Return_sweep.Rda", sep = ''))
@@ -861,7 +875,7 @@ tab2$BF10[4] <- round(1/BFc4$hypothesis$Evid.Ratio, 3)
 
 ```
 
-```{r Table2, echo=FALSE, results='asis', message=FALSE, warning=FALSE}
+```{r Table3, echo=FALSE, results='asis', message=FALSE, warning=FALSE}
 
 library(kableExtra)
 library(dplyr)
@@ -901,23 +915,23 @@ kable(
     rep(c("$b$", "SE", "95\\% CrI", "$BF_{10}$"), 2)
   ),
   caption = "\\textit{Summary of Bayesian Linear Mixed Effects Models for Return-sweep and Corrective Saccade Landing Positions.}"
-) |>
+) %>%
   add_header_above(
     c(
       " " = 1,
       "Return-sweep landing positions" = 4,
       "Corrective saccade landing positions" = 4
     )
-  ) |>
+  ) %>%
   kable_styling(
-    latex_options = c("hold_position", "scale_down"),
+    latex_options = c("HOLD_position", "scale_down"),
     font_size = 12
   )
 
 ```
 
 
-```{r posterior_plot, echo=FALSE, message=FALSE, warning=FALSE, fig.cap= 'Posterior distributions for return-sweep and corrective saccade landing positions.'}
+```{r posterior_plot, fig.height=8, fig.width=6, echo=FALSE, message=FALSE, warning=FALSE, fig.cap= 'Posterior distributions for return-sweep and corrective saccade landing positions.'}
 
 Posterior1<-bm1 %>%
   spread_draws(b_Intercept, b_W1len1,b_W2len1, `b_W1len1:W2len1`) %>%
@@ -927,23 +941,60 @@ Posterior1<-bm1 %>%
          condition= fct_relevel(condition,"b_W1len1:W2len1",
                                 "b_W2len1", "b_W1len1"))%>%
   ggplot(aes(y = condition, x = value)) +
+  xlim(c(-0.2, 0.8))+
   geom_vline(xintercept = 0, linetype=2)+
   stat_halfeye(color= 'darkred', alpha=0.75)+
-  theme_bw(16)+
+  theme_bw(15)+
   scale_y_discrete(label = c('Word 1 length x\nWord 2 length',
                              'Word 2 length\n(short vs long)',
                              'Word 1 length\n(short vs long)'))+
   labs(x= "Regression slope estimate [b]", y= "Condition", 
-       title = 'Return-sweep landing positions')+
+       title = 'a) Return-sweep landing positions')+
   theme(plot.title = element_text(hjust = 0.5))#,
         #axis.title.y=element_blank(),
         #axis.text.y=element_blank(),
         #axis.ticks.y=element_blank())
 
-Posterior1
+#Posterior1
 
+
+#### corrective saccade landing position
+
+Posterior2<-bm2 %>%
+  spread_draws(b_Intercept, b_W1len1,b_W2len1, `b_W1len1:W2len1`) %>%
+  pivot_longer(cols = 5:7, names_to = 'condition', values_to = 'value')%>%
+ # mutate(condition_mean = b_Intercept + value) %>%
+  mutate(condition= as.factor(condition),
+         condition= fct_relevel(condition,"b_W1len1:W2len1",
+                                "b_W2len1", "b_W1len1"))%>%
+  ggplot(aes(y = condition, x = value)) +
+  xlim(c(-0.2, 0.8))+
+  geom_vline(xintercept = 0, linetype=2)+
+  stat_halfeye(color= 'darkred', alpha=0.75)+
+  theme_bw(15)+
+  scale_y_discrete(label = c('Word 1 length x\nWord 2 length',
+                             'Word 2 length\n(short vs long)',
+                             'Word 1 length\n(short vs long)'))+
+  labs(x= "Regression slope estimate [b]", y= "Condition", 
+       title = 'b) Corrective saccade landing positions')+
+  theme(plot.title = element_text(hjust = 0.5))#,
+        #axis.title.y=element_blank(),
+        #axis.text.y=element_blank(),
+        #axis.ticks.y=element_blank())
+
+#Posterior2
+
+library(patchwork)
+
+combined_posterior<- Posterior1/Posterior2 
+
+combined_posterior
 ```
 
+
+\begin{center}
+\section*{Discussion}
+\end{center}
 
 ## Acknowledgements
 We thank Tom Hocking, Alexandra Bibby, Aliza Hussain, Nazrin Nessa, Leyi Yao, Ruixin Zhao, and Vivien Albrecht for their help with developing and norming the sentence stimuli used in this study.  
