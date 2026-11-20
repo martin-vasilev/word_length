@@ -6,11 +6,11 @@ author:
 - Adam J. Parker, Martin R. Vasilev*
 bibliography: references.bib
 output:
-  word_document: default
-  html_document:
-    df_print: paged
   pdf_document:
     latex_engine: xelatex
+  html_document:
+    df_print: paged
+  word_document: default
 header-includes:
 - \usepackage{fontspec}
 - \setmainfont{Times New Roman}
@@ -931,7 +931,7 @@ kable(
 ```
 
 
-```{r posterior_plot, fig.height=8, fig.width=6, echo=FALSE, message=FALSE, warning=FALSE, fig.cap= 'Posterior distributions for return-sweep and corrective saccade landing positions.'}
+```{r posterior_plot, fig.height=6, fig.width=6, echo=FALSE, message=FALSE, warning=FALSE, fig.cap= 'Posterior distributions for return-sweep and corrective saccade landing positions.'}
 
 Posterior1<-bm1 %>%
   spread_draws(b_Intercept, b_W1len1,b_W2len1, `b_W1len1:W2len1`) %>%
@@ -944,7 +944,7 @@ Posterior1<-bm1 %>%
   xlim(c(-0.2, 0.8))+
   geom_vline(xintercept = 0, linetype=2)+
   stat_halfeye(color= 'darkred', alpha=0.75)+
-  theme_bw(15)+
+  theme_bw(14)+
   scale_y_discrete(label = c('Word 1 length x\nWord 2 length',
                              'Word 2 length\n(short vs long)',
                              'Word 1 length\n(short vs long)'))+
@@ -971,7 +971,7 @@ Posterior2<-bm2 %>%
   xlim(c(-0.2, 0.8))+
   geom_vline(xintercept = 0, linetype=2)+
   stat_halfeye(color= 'darkred', alpha=0.75)+
-  theme_bw(15)+
+  theme_bw(14)+
   scale_y_discrete(label = c('Word 1 length x\nWord 2 length',
                              'Word 2 length\n(short vs long)',
                              'Word 1 length\n(short vs long)'))+
@@ -995,6 +995,8 @@ combined_posterior
 \begin{center}
 \section*{Discussion}
 \end{center}
+
+The present study tested whether word length information on the next line is used for return-sweep planning. By experimentally manipulating the length of the first two words on the next line, while controlling for key linguistic variables such as frequency and predictability, we examined whether 
 
 ## Acknowledgements
 We thank Tom Hocking, Alexandra Bibby, Aliza Hussain, Nazrin Nessa, Leyi Yao, Ruixin Zhao, and Vivien Albrecht for their help with developing and norming the sentence stimuli used in this study.  
