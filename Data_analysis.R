@@ -22,14 +22,14 @@ RS<- RS %>% mutate(launchSite_c= scale(launchSite, center = T,
   
 
 
-summary(m1<-lmer(landStart ~ W1len*W2len +(W1len+W2len||sub)+(0+W1len+W2len||item)+launchSite,
-                 data= RS))
+# summary(m1<-lmer(landStart ~ W1len*W2len +(W1len+W2len||sub)+(0+W1len+W2len||item)+launchSite,
+#                  data= RS))
 
 library(ggeffects)
 
-plot(ggeffect(m1, terms = c('W1len')))
-plot(ggeffect(m1, terms = c('W2len')))
-plot(ggeffect(m1, terms = c('launchSite')))
+#plot(ggeffect(m1, terms = c('W1len')))
+#plot(ggeffect(m1, terms = c('W2len')))
+#plot(ggeffect(m1, terms = c('launchSite')))
 
 library(brms)
 
@@ -191,4 +191,36 @@ figure <- ggarrange(Posterior1, Posterior2, ncol = 1, nrow = 2)
   
 
 ggsave(filename = 'Plots/posterior_plots.pdf', plot = figure, width = 10, height = 10)
+
+
+
+### Corrective saccade probability:
+
+RS<- RS%>%
+  mutate(landStart_c= scale(landStart, scale = F)%>%
+           as.numeric())
+# m3<- glmer(undersweep_prob ~ W1len*W2len + landStart_c+ (1|sub) + (1|item),
+#            data = RS, family= binomial)
+# summary(m3)
+
+if(!file.exists('Models/bm3.Rda')){
+  
+  bm3<- brm(formula = undersweep_prob ~ W1len*W2len + landStart_c+(W1len+W2len|sub) + (W1len+W2len|item), data = RS,
+            warmup = 1000, iter = 6000, chains = 10,  
+            family = bernoulli,
+            sample_prior = TRUE, seed= 1234,
+            prior =  c(set_prior('normal(0, 2)', class = 'b'),
+                       set_prior('normal(0, 2)', class = 'Intercept')))
+  
+  save(bm3, file = 'Models/bm3.Rda')
+  
+}else{
+  
+  load('Models/bm3.Rda')
+  
+}
+
+
+
+summary(bm3)
 
