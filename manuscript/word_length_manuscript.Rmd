@@ -135,7 +135,7 @@ Currently, there is no clear evidence that this is the case. All of the findings
 
 Nevertheless, it may still be possible to obtain some useful information peripherally. Although words at the start of the line may appear as blurry "blobs" to readers, their approximate shape may still be perceived due to the contrast difference against the while background. Additionally, readers may perceive the shape of the first few words, allowing them to land in a CoG configuration [@Vitu2008] that is optimal for this line. For example, a longer word two may shift the centre of gravity towards itself, pulling landing positions to the right.
 
-Slattery and Vasilev [-@Slattery2019] found no evidence that the length of the first word influences landing positions. However, their study used a natural corpus where word length was not experimentally manipulated. Additionally, they only examined the effect of the first word on the next line. It is conceivable that the first two words on the new line may jointly influence landing positions, as would be predicted under the CoG account. Therefore, the aim of the present study was to experimentally manipulate the length of the first two words on the new line to test whether readers use word length information to plan their return-sweep saccades. 
+Slattery and Vasilev [-@Slattery2019] found no evidence that the length of the first word influences landing positions. However, their study used a natural corpus where word length was not experimentally manipulated, and their analyses were restricted only to the first word on each line. Manipulating the length of both the first and the second word provides an opportunity to distinguish between accounts in which readers target an individual word [@McConkie1988] from those in which saccadic targeting reflects the spatial configuration of information across multiple words [@Vitu2008]. Critically, these two accounts can also be distinguished from a third possibility: that readers target a relatively stable location with respect to the left margin, independently of the spatial properties of individual words [@Vasilev2019d]. Therefore, the present study was designed to distinguish between these possibilities by systematically manipulating the length of the first two words on a new line.
 
 
 ## Present study
@@ -144,11 +144,13 @@ We systematically manipulated the length of the first two words on the new line 
 
 ## Hypotheses
 
-There are a few possible ways in which landing positions may be affected. Due to the lack of evidence, we consider all hypotheses plausible and do not commit to a specific one. Note that some hypotheses are mutually exclusive.
+The three main accounts of saccadic targeting reviewed above (CoG, Word-based, left margin) generate distinct predictions about how the length of the first two words on a new line should influence return-sweep landing positions. We therefore distinguish between three possible patterns of results (see Figure 1 for a visual summary).
+
+\
+
+![\textit{Key predictions for return-sweep landing positions in the experiment.}](predictions_graph.png){#fig:stim width=100%  height=40% latex-placement="H"}
 
 *Return-sweep landing positions*:
-
-Figure 1 shows a visual summary of the predictions.
 
 **H1**: If word length information on the next line is used for return-sweep planning, landing positions should shift to the right with longer compared to shorter first and second words on the new line. This would be in line with "centre of gravity" effects [@Findlay1982; @Findlay1997; @Vitu1991; @Vitu2008], where bigger objects may attract the eyes towards themselves, with nothing to the left of the text margin to counter them (blank space). 
 
@@ -156,9 +158,6 @@ Figure 1 shows a visual summary of the predictions.
 
 **H3**: Left margin hypothesis [@Vasilev2019d]- If readers aim to land at the same location (a few characters away from the left margin), regardless of word information, there should be no effect of either Word 1 length or Word 2 length on return-sweep landing positions.
 
-\
-
-![\textit{Key predictions for return-sweep landing positions in the experiment.}](predictions_graph.png){#fig:stim width=100%  height=50% latex-placement="H"}
 
 *Corrective saccades landing positions*:
 
@@ -526,6 +525,7 @@ RS_descr %>%
   ) %>%
   kable(
     format = "latex",
+    escape = FALSE,
     booktabs = TRUE,
     caption = "\\textit{Mean descriptive statistics for return-sweeps and corrective saccades (SDs in parenthesis)}",
     align = "llcc"

@@ -224,3 +224,45 @@ if(!file.exists('Models/bm3.Rda')){
 
 summary(bm3)
 
+## Bayes factors:
+
+# Note: the Bayes Factor is BH_10, so values >1 indicate evidence for the alternative, and values <1 indicate 
+# evidence in support of the null. Brms reports them the other way around, but I reverse them here because I 
+# Think BF_10 reporting is somewhat more common
+
+# W1 length:
+BFp1 = hypothesis(bm3, hypothesis = 'W1len1 = 0', seed= 1234)
+1/BFp1$hypothesis$Evid.Ratio
+
+library(posterior)
+
+draws <- as_draws_df(bm3)
+
+x <- draws$b_W1len1
+
+# Calculate densities on the log scale
+log_prior <- dnorm(0, mean = 0, sd = 2, log = TRUE)
+
+log_post <- dnorm(0, mean = mean(x), sd = sd(x),
+                  log = TRUE)
+
+# Bayes factor in favour of H1
+BF10 <- exp(log_prior - log_post)
+
+BF10
+
+# W2 length:
+BFp2 = hypothesis(bm3, hypothesis = 'W2len1 = 0', seed= 1234)
+1/BFp2$hypothesis$Evid.Ratio
+
+# Interaction:
+BFp3 = hypothesis(bm3, hypothesis = 'W1len1:W2len1 = 0', seed= 1234)
+1/BFp3$hypothesis$Evid.Ratio
+
+
+# Landing site:
+BFp4 = hypothesis(bm3, hypothesis = 'landStart_c = 0', seed= 1234)
+1/BFp4$hypothesis$Evid.Ratio
+
+
+
