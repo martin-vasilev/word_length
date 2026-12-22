@@ -109,19 +109,16 @@ When we reach the end of one line of text, our eyes need to make a long eye-move
 
 \clearpage
 
-
-When readers reach the end of one line of text, their eyes need to make a long eye-movement to the start of the next line of text (known as a “return-sweep”). While these eye-movements were described more than a century ago [@Huey1900], surprisingly little is known about how they are programmed. In particular, return-sweep saccades are prone to error due to the large distance that the eyes have to travel [@Hofmeister1999; @Vasilev2019d]. Additionally, because the start of the next line falls in peripheral vision where visual acuity is limited, it is not well understood what visual features, if any, readers use to programme these saccades. Recent evidence suggests that the planning of return-sweeps may be distinct from that of shorter saccades that occur within the same line of text [@Slattery2019]. Therefore, it is important to understand what oculomotor principles guide these long-range saccades. In the present study, we tested whether return-sweep saccades are influenced by the length of the first two words on the next line, which may serve as important visual cues for where to land on the next line.
+A fundamental question in understanding eye-movement control during reading is how readers determine where to move their eyes next. Although considerable progress has been made in understanding the targeting of saccades occurring within a single line of text (i.e., *intra-line saccades*), it is less clear whether the same oculomotor principles apply to return-sweep saccades, which take readers' eyes from the end of one line to the beginning of the next. While return-sweeps were described more than a century ago [@Huey1900], surprisingly little is known about how they are programmed. In particular, return-sweep saccades are prone to error due to the large distance that the eyes have to travel [@Hofmeister1999; @Vasilev2019d]. Additionally, because the start of the next line falls in peripheral vision where visual acuity is limited, it is not well understood what visual features, if any, readers use to programme these saccades. Recent evidence suggests that the planning of return-sweeps may be distinct from that of shorter saccades that occur within the same line of text [@Slattery2019]. Therefore, it is important to understand what oculomotor principles guide these long-range saccades. In the present study, we tested whether return-sweep saccades are influenced by the length of the first two words on the next line, which may serve as important visual cues for where to land on the next line.
 
 ## Saccadic targeting during reading
 Saccades allow readers to shift the centre of their fovea from one word location to the next. Most reading saccades are short, 7–9 letters on average [@Rayner2009], and occur within the same line of text. The properties of such *intra-line* saccades are relatively well documented [e.g., @McConkie1988; @mcconkie1989; @Radach1998; @Rayner2011a; @Vitu1995], and theoretical accounts have been put forward to explain them.
 
 Many models of reading assume that saccade targeting is word-based, with readers aiming for the centre of words (known as the *optimal viewing position* [OVP]). The OVP is the location within a word that maximises word recognition processes. Evidence from single word recognition studies has shown that fixating at or near the word's centre leads to faster recognition times, fewer refixations, and greater probability of correctly naming the word [@brysbaert1996;@nazir1991;@ORegan1983a;@oregan1984;@oregan1992]. In text reading, intra-line saccades typically land a little to the left of the word centre [@Rayner1979a; @Vitu1990]- a finding known as the *preferred viewing location* (PVL) effect. Saccade landing positions are also strongly influenced by the launch site of the saccade (i.e., where the saccade originated from). Saccades launched from a short distance tend to overshoot the word's centre, whereas saccades launched from a large distance tend to undershoot it [@Radach1998;@McConkie1988]. 
 
-In their classical paper, McConkie et al.  [-@McConkie1988] outlined five key principles that may explain the initial landing positions on words: 1) saccades have functional targets, typically the centre of words; 2) saccades are influenced by *saccadic range error* (SRE), with observers showing a "centrality bias" where, within a range of eccentricies, proximal targets are overshot and distal targets are undershot [@kapoula1985; @kapoula1986]; 3) the influence of SRE is reduced following longer fixation durations, presumably as readers have more time to programme accurate saccades; 4) saccades are influenced by random variation of landing sites around the mean; and 5) this random variation increases with longer saccades. Therefore, it is the presence of a functional target, the SRE effect, and its modulation by fixation duration that allow McConkie et al. [-@McConkie1988] to explain the PVL and launch site effects. The rest of the principles determine the amount of variation present in landing positions.
+McConkie et al. [-@McConkie1988] proposed that intra-line saccades are directed towards functional targets, typically the centre of words, but that their actual landing positions are influenced by both systematic and random oculomotor error. In particular, saccadic range error [@kapoula1985; @kapoula1986] causes the eyes to systematically overshoot nearby targets and undershoot more distant targets, while random error adds variation of landing sites around the mean. Many of these principles have since been adopted into different computational models of reading [e.g., @Engbert2005; @McDonald2005; @Reichle2009]. Although subsequent research has questioned the generality of the saccadic range effect [@gillen2013; @kruegel2020; @nuthmann2016], McConkie et al.'s [-@McConkie1988] word-based targeting account nonetheless remains a popular explanation of eye guidance during reading.
 
-Many of these principles have since been adopted into different computational models of reading [e.g., @Engbert2005; @McDonald2005; @Reichle2009] and have become influential in explaining oculomotor control during reading. However, some questions about them have also emerged. For instance, more recent studies have either failed to find evidence for a SRE effect in simple saccadic tasks [@gillen2013; @nuthmann2016] or have found it only with some constraints [@kruegel2020]. Additionally, while the assumption that landing positions are modulated by the previous fixation duration has been implemented in models such as E-Z Reader, the empirical evidence for this is also mixed and mostly comes from simple saccadic tasks [e.g., @becker1972; @coeffe1987; @de1987]. Despite this, McConkie et al.'s  [-@McConkie1988] model remains a popular explanation of saccadic targeting during reading.
-
-Alternative explanations that do not depend on word-based saccadic targeting have also been proposed. For example, according to the "Centre of Gravity" (CoG) account [@albrengues2019;@Vitu1991; @Vitu2008], the eyes are guided by a saliency map reflecting the   low-level computation of luminance-contrast signals of the letters on the line. Thus, the eyes are driven towards a weighted centre-of-gravity configuration of letters to the right of fixation, regardless of which words these letters belong to [@Vitu2008]. The CoG account has received some empirical support [e.g., @albrengues2019], though attempts to implement it into reading models have been more limited [but see @vitu2021].
+Alternative explanations that do not depend on word-based saccadic targeting have also been proposed. For example, according to the "Centre of Gravity" (CoG) account [@albrengues2019;@Vitu1991; @Vitu2008], the eyes are guided by a saliency map reflecting the   low-level computation of luminance-contrast signals of the letters on the line. Thus, the eyes are driven towards a weighted centre-of-gravity configuration of letters to the right of fixation, regardless of which words these letters belong to [@Vitu2008]. For example, if two upcoming words fall within the region over which visual information is integrated during saccade programming, increasing the length of the second word may shift the centre of gravity of the letter configuration towards the right. Consequently, the eyes may land further to the right even though the length of the first word remains unchanged. The CoG account has received some empirical support [e.g., @albrengues2019], though attempts to implement it into reading models have been more limited [but see @vitu2021].
 
 ## Return-sweep saccades
 
@@ -151,11 +148,17 @@ There are a few possible ways in which landing positions may be affected. Due to
 
 *Return-sweep landing positions*:
 
+Figure 1 shows a visual summary of the predictions.
+
 **H1**: If word length information on the next line is used for return-sweep planning, landing positions should shift to the right with longer compared to shorter first and second words on the new line. This would be in line with "centre of gravity" effects [@Findlay1982; @Findlay1997; @Vitu1991; @Vitu2008], where bigger objects may attract the eyes towards themselves, with nothing to the left of the text margin to counter them (blank space). 
 
 **H2**: If word length information is used, but only the first word on the next line matters, there should be a word length effect only on the first, but not the second word. This would be because longer first words would lead to return-sweeps landing further to the right of the margin than short words, but the second word's length would not show such an effect (i.e., no difference between short and long words). This may be predicted by a "strong" version of the optimal viewing position (OVP) account of saccade targeting [@McConkie1988], where readers aim for the centre of the next word. The longer the first word is, the further the OVP will shift to the right, so landing positions should also move accordingly.
 
 **H3**: Left margin hypothesis [@Vasilev2019d]- If readers aim to land at the same location (a few characters away from the left margin), regardless of word information, there should be no effect of either Word 1 length or Word 2 length on return-sweep landing positions.
+
+\
+
+![\textit{Key predictions for return-sweep landing positions in the experiment.}](predictions_graph.png){#fig:stim width=100%  height=50% latex-placement="H"}
 
 *Corrective saccades landing positions*:
 
@@ -195,7 +198,7 @@ The final sample size was determined using Bayesian sequential sampling [@schonb
 ## Design and Materials
 
 The study had 2 (*Word 1 length*: short vs long) x 2 (*Word 2 length*: short vs long) within-subject design.
-The reading materials consisted of 92 declarative sentences written specifically for this study (23 per condition). The sentences all spanned two lines of text. The length of the first two words on the second line were experimentally manipulated to differ in their length, but were otherwise matched on their lexical frequency and predictability given the preceding context. Lexical frequencies were measured with the SUBTLEX-UK database [@VanHeuven2014]. Word predictabilities were generated with cloze-form norming [@taylor1953cloze] using an independent sample of participants recruited from Prolific.com (*N=* `r nrow(Prolific_subs)`, `r Prolific_subs %>% filter(gender=='female') %>% nrow()` female, `r Prolific_subs %>% filter(gender=='male') %>% nrow()` male, `r Prolific_subs %>% filter(gender=='other') %>% nrow()` non-binary; Mean~age~= `r round(mean(Prolific_subs$age),2)` years, SD~age~= `r round(sd(Prolific_subs$age),2)` years, range: `r round(min(Prolific_subs$age),2)`-`r round(max(Prolific_subs$age),2)` years). An example sentence is shown in Figure 1 and the descriptive statistics for the two target words are shown in Table 1.
+The reading materials consisted of 92 declarative sentences written specifically for this study (23 per condition). The sentences all spanned two lines of text. The length of the first two words on the second line were experimentally manipulated to differ in their length, but were otherwise matched on their lexical frequency and predictability given the preceding context. Lexical frequencies were measured with the SUBTLEX-UK database [@VanHeuven2014]. Word predictabilities were generated with cloze-form norming [@taylor1953cloze] using an independent sample of participants recruited from Prolific.com (*N=* `r nrow(Prolific_subs)`, `r Prolific_subs %>% filter(gender=='female') %>% nrow()` female, `r Prolific_subs %>% filter(gender=='male') %>% nrow()` male, `r Prolific_subs %>% filter(gender=='other') %>% nrow()` non-binary; Mean~age~= `r round(mean(Prolific_subs$age),2)` years, SD~age~= `r round(sd(Prolific_subs$age),2)` years, range: `r round(min(Prolific_subs$age),2)`-`r round(max(Prolific_subs$age),2)` years). An example sentence is shown in Figure 2 and the descriptive statistics for the two target words are shown in Table 1.
 
 \
 
@@ -473,11 +476,11 @@ Participants' average comprehension accuracy was `r round(mean(avg_acc$M),2)` % 
 
 ## Confirmatory analyses
 
-Descriptive statistics are shown in Table 2 and the results are visualised in Figure 2. The LMM results are shown in Table 3. 
+Descriptive statistics are shown in Table 2 and the results are visualised in Figure 3. The LMM results are shown in Table 3. 
 
 ### Return-sweep landing positions
 
-The length of the first word did not have a reliable influence on return-sweep landing positions on the second line. While the model estimated a small effect of ~ 0.09 characters and the 95% CrI excluded 0 (see Figure 3a), the BF nonetheless favoured the null hypothesis of no difference. Similarly, the length of the second word also had no reliable influence on return-sweep landing positions. There was also no reliable interaction between the word length effects on the first and second word. The Bayes Factors for all effects favoured the null hypothesis of no difference. Therefore, landing positions were not affected by the length of the first two words on the new line. This result is most consistent with the left margin hypothesis (*H3*), which predicted that readers aim for the same location relative to the left margin on every trial.
+The length of the first word did not have a reliable influence on return-sweep landing positions on the second line. While the model estimated a small effect of ~ 0.09 characters and the 95% CrI excluded 0 (see Figure 4a), the BF nonetheless favoured the null hypothesis of no difference. Similarly, the length of the second word also had no reliable influence on return-sweep landing positions. There was also no reliable interaction between the word length effects on the first and second word. The Bayes Factors for all effects favoured the null hypothesis of no difference. Therefore, landing positions were not affected by the length of the first two words on the new line. This result is most consistent with the left margin hypothesis (*H3*), which predicted that readers aim for the same location relative to the left margin on every trial.
 
 ```{r descriptives, echo=FALSE, include=FALSE}
 
@@ -1003,6 +1006,15 @@ Crucially, when readers *did* make a correction after their return-sweep, the la
 
 ## Acknowledgements
 We thank Tom Hocking, Alexandra Bibby, Aliza Hussain, Nazrin Nessa, Leyi Yao, Ruixin Zhao, and Vivien Albrecht for their help with developing and norming the sentence stimuli used in this study.  
+
+## Funding
+This study received no funding.
+
+## Conflicts of interest
+None
+
+## Open Practices Statement
+Data, analysis scripts and materials from this study are available at https://github.com/martin-vasilev/word_length 
 
 \clearpage
 
