@@ -209,7 +209,7 @@ if(!file.exists('Models/bm3.Rda')){
             warmup = 1000, iter = 6000, chains = 10,  
             family = bernoulli,
             sample_prior = TRUE, seed= 1234,
-            prior =  c(set_prior('normal(0, 2)', class = 'b'),
+            prior =  c(set_prior('normal(0, 0.5)', class = 'b'),
                        set_prior('normal(0, 2)', class = 'Intercept')))
   
   save(bm3, file = 'Models/bm3.Rda')

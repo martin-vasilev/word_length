@@ -482,9 +482,12 @@ Participants' average comprehension accuracy was `r round(mean(avg_acc$M),2)` % 
 
 Descriptive statistics are shown in Table 2 and the results are visualised in Figure 3. The LMM results are shown in Table 3. 
 
-## Return-sweep landing positions (confirmatory analysis)
 
-The length of the first word did not have a reliable influence on return-sweep landing positions on the second line. While the model estimated a small effect of ~ 0.09 characters and the 95% CrI excluded 0 (see Figure 4a), the BF nonetheless favoured the null hypothesis of no difference. Similarly, the length of the second word also had no reliable influence on return-sweep landing positions. There was also no reliable interaction between the word length effects on the first and second word. The Bayes Factors for all effects favoured the null hypothesis of no difference. Therefore, landing positions were not affected by the length of the first two words on the new line. This result is most consistent with the left margin hypothesis (*H3*), which predicted that readers aim for the same location relative to the left margin on every trial.
+## Confirmatory analyses
+
+### Return-sweep landing positions
+
+The length of the first word did not have a reliable influence on return-sweep landing positions on the second line. While the model estimated a small effect of ~ `round(fixef(bm1)['W1len1',1]*2,2)` characters and the 95% CrI excluded 0 (see Figure 4a), the BF nonetheless favoured the null hypothesis of no difference. Similarly, the length of the second word also had no reliable influence on return-sweep landing positions. There was also no reliable interaction between the word length effects on the first and second word. The Bayes Factors for all effects favoured the null hypothesis of no difference. Therefore, landing positions were not affected by the length of the first two words on the new line. This result is most consistent with the left margin hypothesis (*H3*), which predicted that readers aim for the same location relative to the left margin on every trial.
 
 ```{r descriptives, echo=FALSE, include=FALSE}
 
@@ -750,9 +753,9 @@ guides(
 p
 ```
 
-## Corrective saccade landing positions (confirmatory analysis)
+### Corrective saccade landing positions
 
-Corrective saccade probability is presented descriptively in Table 2. The overall, the probability of making a correction in the experiment was `r round(mean(RS$undersweep_prob),2)` (*SD*= `r round(sd(RS$undersweep_prob),2)`). The landing positions of these corrective saccades were influenced by the length of the first word. When the first word was long, corrective saccades landed ~ 0.44 characters to the right compared to when it was short. The Bayes Factor very strongly supported the presence of a true difference. However, the length of the second word had no influence on corrective saccade landing position, and neither was there an interaction between the length of the first and the second word. Therefore, while the length of the first word did not affect return-sweep landing positions, the corrective saccades were influenced by the length of the first word, in line with the OVP account (*H5*).
+Corrective saccade probability is presented descriptively in Table 2. The overall, the probability of making a correction in the experiment was `r round(mean(RS$undersweep_prob),2)` (*SD*= `r round(sd(RS$undersweep_prob),2)`). The landing positions of these corrective saccades were influenced by the length of the first word. When the first word was long, corrective saccades landed ~`r round(fixef(bm2)['W1len1',1]*2,2)` characters to the right compared to when it was short. The Bayes Factor very strongly supported the presence of a true difference. However, the length of the second word had no influence on corrective saccade landing position, and neither was there an interaction between the length of the first and the second word. Therefore, while the length of the first word did not affect return-sweep landing positions, the corrective saccades were influenced by the length of the first word, in line with the OVP account (*H5*).
 
 ```{r brms, echo=FALSE, message=FALSE, warning=FALSE}
 
@@ -998,6 +1001,77 @@ combined_posterior<- Posterior1/Posterior2
 
 combined_posterior
 ```
+
+
+## Exploratory analysis
+
+### Corrective saccade probability
+
+```{r brms2, echo=FALSE, message=FALSE, warning=FALSE}
+
+### Exploratory corrective saccade probability model:
+
+if(!file.exists(paste(dir, '/Models/bm3.Rda', sep=''))){
+  
+  bm3<- brm(formula = undersweep_prob ~ W1len*W2len + landStart_c+(W1len+W2len|sub) + (W1len+W2len|item), data = RS,
+            warmup = 1000, iter = 6000, chains = 10,  
+            family = bernoulli,
+            sample_prior = TRUE, seed= 1234,
+            prior =  c(set_prior('normal(0, 2)', class = 'b'),
+                       set_prior('normal(0, 2)', class = 'Intercept')))
+  
+  save(bm3, file = paste(dir, '/Models/bm3.Rda', sep=''))
+  
+}else{
+  
+  load(paste(dir, '/Models/bm3.Rda', sep=''))
+  
+}
+
+## create table summary:
+
+post3 <- posterior_summary(
+    bm3,
+    pars = "^b_"   # fixed effects only
+)
+
+tab3 <- as.data.frame(post3)
+tab3 <- tab3[, c("Estimate", "Est.Error", "Q2.5", "Q97.5")]
+
+colnames(tab3) <- c("b", "SE", "CrI_lower", "CrI_upper")
+tab3<-round(tab3, 3)
+
+rownames(tab3)<- c('Intercept', 'Word 1 length', 'Word 2 length', 'Landing position', 'Word 1 x Word 2 length' )
+
+tab3$BF10<-NA
+
+## Bayes factors:
+
+# Note: the Bayes Factor is BH_10, so values >1 indicate evidence for the alternative, and values <1 indicate 
+# evidence in support of the null. Brms reports them the other way around, but I reverse them here because I 
+# Think BF_10 reporting is somewhat more common
+
+# W1 length:
+BFp1 = hypothesis(bm3, hypothesis = 'W1len1 = 0', seed= 1234)
+tab3$BF10[2]<- round(1/BFp1$hypothesis$Evid.Ratio,3)
+
+# W2 length:
+BFp2 = hypothesis(bm3, hypothesis = 'W2len1 = 0', seed= 1234)
+tab3$BF10[3] <- round(1/BFp2$hypothesis$Evid.Ratio, 3)
+
+# Interaction:
+BFp3 = hypothesis(bm3, hypothesis = 'W1len1:W2len1 = 0', seed= 1234)
+tab3$BF10[5] <- round(1/BFp3$hypothesis$Evid.Ratio, 3)
+
+
+# Landing position:
+BFp4 = hypothesis(bm3, hypothesis = 'landStart_c = 0', seed= 1234)
+tab3$BF10[4] <- round(1/BFp4$hypothesis$Evid.Ratio, 3)
+
+```
+
+
+
 
 
 \begin{center}
