@@ -135,7 +135,7 @@ Currently, there is no clear evidence that this is the case. All of the findings
 
 Nevertheless, it may still be possible to obtain some useful information peripherally. Although words at the start of the line may appear as blurry "blobs" to readers, their approximate shape may still be perceived due to the contrast difference against the while background. Additionally, readers may perceive the shape of the first few words, allowing them to land in a CoG configuration [@Vitu2008] that is optimal for this line. For example, a longer word two may shift the centre of gravity towards itself, pulling landing positions to the right.
 
-Slattery and Vasilev [-@Slattery2019] found no evidence that the length of the first word influences landing positions. However, their study used a natural corpus where word length was not experimentally manipulated, and their analyses were restricted only to the first word on each line. Manipulating the length of both the first and the second word provides an opportunity to distinguish between accounts in which readers target an individual word [@McConkie1988] from those in which saccadic targeting reflects the spatial configuration of information across multiple words [@Vitu2008]. Critically, these two accounts can also be distinguished from a third possibility: that readers target a relatively stable location with respect to the left margin, independently of the spatial properties of individual words [@Vasilev2019d]. Therefore, the present study was designed to distinguish between these possibilities by manipulating the length of the first two words on a new line.
+Slattery and Vasilev [-@Slattery2019] found no evidence that the length of the first word influences landing positions. However, their study used a natural corpus where word length was not experimentally manipulated, and their analyses were restricted only to the first word on each line. Manipulating the length of both the first and the second word provides an opportunity to distinguish between accounts in which readers target an individual word [@McConkie1988] from those in which saccadic targeting reflects the spatial configuration of information across multiple words [@Vitu2008]. Critically, these two accounts can also be distinguished from a third possibility: that readers target a relatively stable location with respect to the left margin, independently of the spatial properties of individual words [@Vasilev2019d]. Therefore, the present study was designed to distinguish between these different possibilities.
 
 
 ## Present study
@@ -191,7 +191,7 @@ Prolific_subs <- read_csv(paste(dir, "/corpus/norming/demographic_data.csv", sep
 
 A total of `r nrow(subs)` English speakers (`r subs %>% filter(Gender=="M") %>% nrow()` male, `r subs %>% filter(Gender=="F") %>% nrow()` female, `r subs %>% filter(Gender=="NB") %>% nrow()` non-binary) were recruited from the London UCL area to participate in the study for a payment of £7.50. Their average age was `r round(mean(subs$Age),2)` years (*SD*= `r round(sd(subs$Age),2)` years; *range*= `r round(min(subs$Age),2)` - `r round(max(subs$Age),2)` years). Participants reported normal (or corrected-to-normal) vision and no history of reading disorders. The study was approved by the Research Ethics Committee chair at the Department of Experimental Psychology, UCL (# EP_2024_01).
 
-The final sample size was determined using Bayesian sequential sampling [@schonbrodt2017sequential] during data collection. After an initial sample of *N*= 40, Bayes Factors (BFs) were calculated for the two dependent variables (return-sweep landing positions and corrective saccade landing positions). Data collection then continued by checking the BFs every 4 participants (1 counterbalanced run of the experiment) until all slope coefficients had a BF of >3 or <1/3, or until *N*= 100 was reached, whichever came first. The evidence threshold was met at *N= 92*. 
+The final sample size was determined using Bayesian sequential sampling [@schonbrodt2017sequential] during data collection. After an initial sample of *N*= 40, Bayes Factors (BFs) were calculated for the two pre-registered dependent variables (return-sweep landing positions and corrective saccade landing positions). Data collection then continued by checking the BFs every 4 participants (1 counterbalanced run of the experiment) until all slope coefficients had a BF of >3 or <1/3, or until *N*= 100 was reached, whichever came first. The evidence threshold was met at *N= 92*. 
 
 
 ## Design and Materials
@@ -443,11 +443,18 @@ Participants were calibrated on the eye-tracker after providing informed written
 
 ## Data analysis
 
-The study analysed the following dependent variables: 1) *return-sweep landing position* on the second line of text, measured in characters from the line margin; and 2) *landing position of corrective (leftward) saccades* that occur following the return-sweep saccade, also measured in characters from the left margin. Return-sweep launch site position (in characters from the end of the previous line of text) was added as a covariate in the models.
+### Confirmatory analyses
+
+The study analysed the following pre-registered dependent variables: 1) *return-sweep landing position* on the second line of text, measured in characters from the line margin; and 2) *landing position of corrective (leftward) saccades* that occur following the return-sweep saccade, also measured in characters from the left margin. Return-sweep launch site position (in characters from the end of the previous line of text) was added as a covariate in the models. These measures were used to test the predictions from the study.
 
 The data was analysed with Bayesian (Generalised) Linear Mixed Effect Models with the brms R package [@Burkner2017; @Burkner2018]. Posterior sampling was done with 10 Hamiltonian Monte Carlo chains, with 6000 iterations for each chain (the first 1000 iterations were discarded as burn-in). Bayes factors (BF~10~) comparing the alternative to the null hypothesis were calculated for each regression slope via the Savage-Dickey density ratio method [@Dickey1970;@Morey2011]. The prior for the intercept was ~Normal(5, 5), which roughly covers to the expected range of landing positions for return-sweeps and corrective saccades. The prior for the regression slopes was ~Normal(0, 2), which is weakly informative based on the plausible range of differences between short and long words in terms of number of characters.
 
 Random intercepts were added for both participants and items [@Baayen2008]. Additionally, random slopes for Word 1 length and Word 2 length were added for both participants and items [@Barr2013]. Sum contrast coding was used for the effect of Word 1 and Word 2 length (long word: 1; short word: -1). Launch site was centred at 0 and added as a covariate to the models. BFs~10~ >3 were taken as evidence for the presence of an effect, while BFs~10~< 1/3 were taken as evidence against the presence of an effect.
+
+### Exploratory analysis
+
+In addition to the confirmatory analyses above, we also conducted an exploratory analysis of corrective saccade probability (i.e., the probability of making a saccade to the left following the return-sweep). The models were fit in the same way as above, except for the following differences. A Generalised Linear Mixed Effects model was fitted with the Bernoulli distribution, using a ~ Normal(0, 2) prior for both the Intercept and regression slopes. The model included return-sweep landing position (centred at 0) as a covariate. 
+
 
 \FloatBarrier
 
@@ -473,11 +480,9 @@ preproc<- readLines(paste(dir, '/preproc/Preproc_summary.txt', sep= ''))
 
 Participants' average comprehension accuracy was `r round(mean(avg_acc$M),2)` % (*SD*= `r round(sd(avg_acc$M),2)` %; range: `r round(min(avg_acc$M),2)` - `r round(max(avg_acc$M),2)`%). Prior to analysis, the eye-tracking data was processed manually with EyeDoctor [@Stracuzzi2009] to align the vertical position of fixations. During pre-processing, `r as.numeric(regmatches(preproc[1], regexpr("[0-9]+\\.?[0-9]*", preproc[1])))` % of trials were removed due to data loss, `r as.numeric(regmatches(preproc[2], regexpr("[0-9]+\\.?[0-9]*", preproc[2])))` % due to a lack of a return-sweep, `r as.numeric(regmatches(preproc[3], regexpr("[0-9]+\\.?[0-9]*", preproc[3])))` % due to blinks on or around the return sweep, `r as.numeric(regmatches(preproc[4], regexpr("[0-9]+\\.?[0-9]*", preproc[4])))` % due to fixations < 80 ms or >1000 ms. This left `r as.numeric(regmatches(preproc[5], regexpr("[0-9]+\\.?[0-9]*", preproc[5])))` % of the data for analysis.
 
-## Confirmatory analyses
-
 Descriptive statistics are shown in Table 2 and the results are visualised in Figure 3. The LMM results are shown in Table 3. 
 
-### Return-sweep landing positions
+## Return-sweep landing positions (confirmatory analysis)
 
 The length of the first word did not have a reliable influence on return-sweep landing positions on the second line. While the model estimated a small effect of ~ 0.09 characters and the 95% CrI excluded 0 (see Figure 4a), the BF nonetheless favoured the null hypothesis of no difference. Similarly, the length of the second word also had no reliable influence on return-sweep landing positions. There was also no reliable interaction between the word length effects on the first and second word. The Bayes Factors for all effects favoured the null hypothesis of no difference. Therefore, landing positions were not affected by the length of the first two words on the new line. This result is most consistent with the left margin hypothesis (*H3*), which predicted that readers aim for the same location relative to the left margin on every trial.
 
@@ -745,7 +750,7 @@ guides(
 p
 ```
 
-### Corrective saccade landing positions
+## Corrective saccade landing positions (confirmatory analysis)
 
 Corrective saccade probability is presented descriptively in Table 2. The overall, the probability of making a correction in the experiment was `r round(mean(RS$undersweep_prob),2)` (*SD*= `r round(sd(RS$undersweep_prob),2)`). The landing positions of these corrective saccades were influenced by the length of the first word. When the first word was long, corrective saccades landed ~ 0.44 characters to the right compared to when it was short. The Bayes Factor very strongly supported the presence of a true difference. However, the length of the second word had no influence on corrective saccade landing position, and neither was there an interaction between the length of the first and the second word. Therefore, while the length of the first word did not affect return-sweep landing positions, the corrective saccades were influenced by the length of the first word, in line with the OVP account (*H5*).
 
